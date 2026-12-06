@@ -1,25 +1,53 @@
 # WickLatch
 
-See how much of a Jupiter JLP Perps position its stops are set to close.
+**See how much of your Jupiter perp position your stop-loss orders are configured to close.**
 
-Open the recorded SOL resize case without signing in or paste a public Solana address for an inspection. WickLatch uses finalized Solana account data, Jupiter v2 and a secondary RPC comparison where available. Read the [real case and replay instructions](docs/phase-0.md).
+[Open WickLatch](https://wicklatch-rouge.vercel.app/) · [Open the verified case and evidence](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Owner acceptance report](docs/owner-acceptance.md) · [Manual test checklist](docs/owner-test.md) · [Three-minute tester guide](docs/tester-guide.md)
 
-## Local setup
+![WickLatch production terminal showing the recorded SOL long and 93.31% configured coverage](docs/screenshots/desktop.png)
+
+## A real position change
+
+At finalized slot **477968685**, a Jupiter SOL long held **$318.810810** of notional. Its **$297.49** fixed stop at or below **$52.30** was configured to close **93.31%**, leaving **$21.320810**. Jupiter's separate $312.47 take-profit is excluded.
+
+Earlier, a reduction left **$38.684510** of position notional with the same fixed stop outstanding. The next transaction increased notional to **$318.810810** without including the stop account. The stop's finalized history and the recorded request bytes corroborate the unchanged amount. The oversized intermediate state has unknown effective coverage. The evidence establishes the configuration, not trader intent or a fill outcome.
+
+[Position](https://explorer.solana.com/address/CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV) · [Stop](https://explorer.solana.com/address/EpdZq3wwadM6h9Z6hNTQkRmREv9m8sjaU5XuhNozNkTo) · [Stop creation](https://explorer.solana.com/tx/3mFHDr9zbYmDJrh1ZVyWJKw4vqfSXyQfR3jE6nPVk7trqXAJz5LbBR4rFNztitarnacc9BhE8Y9QnCsCpZGjVzAL) · [Position reduction](https://explorer.solana.com/tx/FprtdJssXj4uQALDSsWcgngrzA25LkjcDLB1L5XwbNRY7T7X8cvFF7yaotfZVyd7bhC7WsSiZubDzY4zpuo1gNf) · [Position increase](https://explorer.solana.com/tx/uo5TPVmipn9QgTyyTGcS7XtkZC8YWrEwpcpNUxSUXp9hVL8R1JnvwYmaSLJkP1eaXvFAjSoCPdKMcUz22CCdYyB)
+
+## Try it
+
+- Open the recording to see the position, exit orders, resize timeline and evidence. The selector has a second partial example and an entire-position stop.
+- Set the hypothetical position size to **$500** with the fixed stop at **$297.49**. It recalculates to **59.5%** configured coverage.
+- Inspect a public Solana address for supported SOL, BTC and ETH positions, long or short. Save addresses locally, refresh, inspect evidence, or open Jupiter to manage the position. Lookup needs no wallet connection.
+- Live lookups show the checked time, slot and source status. The recorded case remains available even if providers are unavailable.
+
+[Phone](docs/screenshots/mobile.png) · [Tablet](docs/screenshots/tablet.png) · [Live lookup](docs/screenshots/live.png) · [What-if](docs/screenshots/what-if.png)
+
+## How it works
+
+The React and TypeScript terminal sends the public address to a Vercel read function. The function uses a one-slot finalized Jupiter JLP program scan scoped to the wallet, checks the program owner, discriminator and account layout, reconciles the positions and orders with Jupiter's v2 API, and compares keyed account bytes with PublicNode when available. Helius becomes the primary RPC when configured. OrbitFlare can supply the independent read. The verified production release uses **Solana public RPC, Jupiter v2 and PublicNode**.
+
+The evaluator uses exact integer millionths of USD on the program's position notional basis. A long stop triggers at or below its configured level and a short stop at or above. An entire-position stop uses remaining position size at execution. A fixed stop uses the decoded `sizeUsdDelta`. For one reconciled eligible stop that fits, configured scope divided by current notional is the coverage percentage. The remaining notional is the difference. With unresolved orders, missing reconciliation, or an oversized fixed stop, coverage is unknown. Several stops can interact. Their individual amounts remain visible and the engine leaves combined coverage unknown.
+
+Order execution is conditional. Partial exits can be intentional. The checked Jupiter mark provides price context, separate from the request trigger and its execution. A live timeline only captures observations in the browser session, and an evidence link for a live wallet runs a new read. The watchlist is browser-local and refreshes only while the tab is visible. Jupiter beta markets and Phoenix are outside the shipped adapter.
+
+[Replay and protocol evidence](docs/phase-0.md#reproduce) · [Raw accounts and events](evidence/jupiter-mainnet.json) · [BTC, ETH and SOL-short fixtures](evidence/jupiter-markets.json) · [Integration limits](docs/phase-3.md) · [Release verification](docs/phase-5.md)
+
+## Run and verify
 
 Use Node.js 22.18 or later.
 
 ```sh
 npm ci
 npm run dev
-```
-
-To configure an optional provider, copy [.env.example](.env.example) to `.env.local` and set the server-side values. The default uses public Solana RPC and PublicNode. Only a public Solana address is needed.
-
-```sh
 npm test
 npm run typecheck
 npm run verify:evidence
 npm run build
 ```
 
-The recorded case and layout are available in the production build. Vercel serves the `POST /api/inspect` read-only function. A stored stop is conditional, and partial exits may be intentional.
+Optional server secrets are listed in [.env.example](.env.example). Use `.env.local` for local development and Vercel project environment variables for production. The public RPC fallback requires no credentials. For Chromium checks, run `node scripts/capture-qa.mjs http://127.0.0.1:5173` with Playwright and Chromium installed. The script also accepts `WICKLATCH_PLAYWRIGHT_MODULE`, `WICKLATCH_CHROME_PATH` and `WICKLATCH_AXE_PATH` for existing local tools.
+
+## Built during the hackathon
+
+The team built the Jupiter account adapter, exact coverage engine, public resize evidence, read-only terminal, scenario tool, watchlist, evidence sharing, original brand and deployment during the event. The release passed 12 unit and API checks, TypeScript and production build, an evidence replay, and signed-out Chromium checks on desktop, tablet and mobile. No recruited participant feedback has been recorded.
