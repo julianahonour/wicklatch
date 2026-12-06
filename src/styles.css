@@ -93,8 +93,8 @@ code { overflow-wrap: anywhere; }
 .status-stale { color: var(--color-remaining); }
 .watch-status:not(:empty) { margin-top: var(--space-2); color: var(--color-accent); }
 .position-choice { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0 0; font-size: .9rem; }
-.position-choice select { max-width: 100%; }
-.position-choice label { color: var(--color-muted); }
+.position-choice select { min-width: 0; max-width: 100%; }
+.position-choice label { flex-shrink: 0; color: var(--color-muted); }
 
 .surface { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-surface); padding: var(--space-5) var(--space-6); min-width: 0; }
 .dashboard { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--space-4); margin: var(--space-4) 0; align-items: stretch; }
@@ -232,6 +232,8 @@ code { overflow-wrap: anywhere; }
   .scenario-inputs { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .scenario-actions button { white-space: normal; text-align: left; }
   .header-inner { min-height: 3.5rem; }
+  .intro { padding-block: var(--space-4); }
+  .position-choice select { flex: 1; }
   .wordmark img { width: 136px; }
   h1 { font-size: 1.88rem; }
   .lookup-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

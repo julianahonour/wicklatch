@@ -128,10 +128,11 @@ try {
   await mobile.locator('.market-context').screenshot({ path: `${out}/mobile-market.png` });
   await mobile.getByRole('link', { name: 'Share feedback on GitHub' }).waitFor();
   await phone.close();
-  await page.setViewportSize({ width: 1440, height: 960 });
-  await page.goto(origin + '/#case=2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('img', { name: /BTC candlestick chart/ }).waitFor({ timeout: 20_000 });
-  await page.locator('.market-context').screenshot({ path: `${out}/desktop-market.png` });
+  const phoenixPage = await context.newPage({ viewport: { width: 1440, height: 960 } });
+  phoenixPage.on('pageerror', error => errors.push(error.message));
+  await phoenixPage.goto(origin + '/#case=2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot', { waitUntil: 'domcontentloaded' });
+  await phoenixPage.getByRole('img', { name: /BTC candlestick chart/ }).waitFor({ timeout: 20_000 });
+  await phoenixPage.locator('.market-context').screenshot({ path: `${out}/desktop-market.png` });
   assert.deepEqual(errors, []);
   console.log('Browser checks passed: recorded, scenario, evidence, full stop, watchlist, invalid address, live lookup, refresh, three viewports.');
 } finally {
