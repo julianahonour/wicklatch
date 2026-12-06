@@ -1,5 +1,7 @@
 # WickLatch owner acceptance report
 
+This record describes the original acceptance checkpoint. [Current tester guide](tester-guide.md) · [Expansion and production verification](expansion.md#production-acceptance)
+
 **Production** [wicklatch-rouge.vercel.app](https://wicklatch-rouge.vercel.app/) · **Public repository** [julianahonour/wicklatch](https://github.com/julianahonour/wicklatch) · **Latest published work** [main commit history](https://github.com/julianahonour/wicklatch/commits/main/) · **Deployed implementation** [7b7539dcb2dadc7b51dfebfadcf003b8712f005a](https://github.com/julianahonour/wicklatch/commit/7b7539dcb2dadc7b51dfebfadcf003b8712f005a) · **Owner walkthrough** [Manual acceptance checklist](owner-test.md)
 
 Demo production is paused pending owner approval. Early capture work and a local speech-engine check preceded the pause. Complete narration and the video render are pending. Official submission is also on hold for the owner's decision and the organizer's clarification about RuleLock and one submission per team.

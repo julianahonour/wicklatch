@@ -1,5 +1,7 @@
 # Owner acceptance checklist
 
+This record describes the original acceptance checkpoint. [Current tester guide](tester-guide.md) · [Expansion and production verification](expansion.md#production-acceptance)
+
 Open [WickLatch production](https://wicklatch-rouge.vercel.app/) in a normal desktop browser, then repeat the phone checks below. The flow requires a browser and a public address. Wallet connection, a deposit, a leveraged position, software installation and signing are unnecessary.
 
 ## Desktop

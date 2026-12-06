@@ -4,7 +4,7 @@
 
 [Open WickLatch](https://wicklatch-rouge.vercel.app/) · [Open the verified case and evidence](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Owner acceptance report](docs/owner-acceptance.md) · [Manual test checklist](docs/owner-test.md) · [Three-minute tester guide](docs/tester-guide.md)
 
-![WickLatch production terminal showing the recorded SOL long and 93.31% configured coverage](docs/screenshots/desktop.png)
+![WickLatch production terminal showing the recorded SOL long and 93.31% configured coverage](docs/screenshots/expansion/desktop.png)
 
 ## A real position change
 
@@ -22,7 +22,7 @@ Earlier, a reduction left **$38.684510** of position notional with the same fixe
 - Switch to Phoenix for the recorded BTC and SOL case, public wallet inspection, Phoenix execution candles, mark and funding data, and recent Solana-linked fills. [Phoenix evidence and capability limits](docs/expansion.md#phoenix)
 - Live lookups show the checked time, slot and source status. The recorded case remains available even if providers are unavailable.
 
-[Phone](docs/screenshots/mobile.png) · [Tablet](docs/screenshots/tablet.png) · [Live lookup](docs/screenshots/live.png) · [What-if](docs/screenshots/what-if.png)
+[Phone](docs/screenshots/expansion/mobile.png) · [Tablet](docs/screenshots/expansion/tablet.png) · [What-if](docs/screenshots/expansion/mobile-scenario.png) · [Phoenix chart and fills](docs/screenshots/expansion/desktop-market.png) · [Before and after](docs/expansion.md#production-acceptance)
 
 ## How it works
 
@@ -51,4 +51,4 @@ Optional server secrets are listed in [.env.example](.env.example). Use `.env.lo
 
 ## Built during the hackathon
 
-The team built the Jupiter account adapter, exact coverage engine, public resize evidence, read-only terminal, scenario tool, watchlist, evidence sharing, original brand and deployment during the event. The release passed 12 unit and API checks, TypeScript and production build, an evidence replay, and signed-out Chromium checks on desktop, tablet and mobile. No recruited participant feedback has been recorded.
+The team built the Jupiter account adapter, exact coverage engine, public resize evidence, read-only terminal, scenario tool, watchlist, evidence sharing, original brand and deployment during the event. The expanded release passed 14 unit and API checks, TypeScript and production build, an evidence replay, and signed-out Chromium checks on desktop, tablet and mobile. No recruited participant feedback has been recorded.

@@ -38,3 +38,20 @@ After provisioning, run `npm run verify:helius`. It compares finalized Jupiter a
 ## Event fit and validation
 
 The public site confirms a December 8, 2026 deadline and one submission per team. The main track asks for a real user and problem, end-to-end product, a reason to build on Solana and execution quality. WickLatch has a narrowly defined Solana-native workflow and reproducible account/transaction evidence. Repeat use after resizing is a hypothesis. The owner's usability test exposed the two-input issue addressed in this release. Recruited trader feedback remains pending. Phoenix and Jupiter are verified integrations. The PREDICT bounty requires its PM-AMM as a core part of the product, which is outside WickLatch’s workflow. The owner’s RuleLock submission makes organizer clarification necessary before any second entry. [Official event and judging](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
+
+## Production acceptance
+
+The public alias runs [application commit 281b290](https://github.com/julianahonour/wicklatch/commit/281b2906eee2e302bbddb89ab2d25020ed11016f), verified from the signed-out HTML source marker and the SSH-published branch. The Vercel CLI deployed a clean archive to the existing owner project. [Public terminal](https://wicklatch-rouge.vercel.app/) · [Scoped deployment](https://vercel.com/julianahonour20-8470s-projects/wicklatch/8RHjwegRV9mGxGknAo5MJSu377HH)
+
+- The production Phoenix lookup matched Solana public RPC and PublicNode at finalized slot **478206813**, observed at **2026-12-06 13:57:57 UTC**. It found a BTC isolated long of **356 lots (0.0356 BTC)** with no configured stop in that snapshot. The historical 100% case is separate. [Public authority](https://explorer.solana.com/address/AwXpeNEGS8rCQdPe5ZY54dL3zjMh1E2tGFxeuPJobWnd) · [BTC trader](https://explorer.solana.com/address/Dohdv2fjknUUG8e96q4EzRRsXYEwVk3PoiBPzm9JZXNx)
+- Production market endpoints returned current SOL/BTC/ETH prices and actual candles and fills. One ETH 24-hour lookup returned 47 finalized candles and 10 fill records. A separate browser test intercepted the market feed to verify periodic replacement of quotes and retention with a stale label on outage.
+- 14 automated checks, the Jupiter evidence replay, TypeScript, Vite production build and Git whitespace checks passed. Signed-out browser checks passed for both recorded venues, evidence links, live lookup, provider failure, watchlist, the 50% scenario on touch and desktop, chart range and keyboard inspection. axe reported zero automated violations in the recorded mobile view.
+- Production visuals were reviewed at desktop 1440, tablet 820 and touch mobile 390. Hallmark found no failures after replacing a missing-price dash with a useful unavailable label. Final phone review corrected a clipped case selector and tightened the space above the coverage ruler. Its warnings concerned the approved ruler's contained accent and a primary-button heuristic. Impeccable flagged the existing Instrument Sans face. The approved typography and single filled lookup action were retained. Reduced motion disables the change highlights and ruler animation.
+
+| View | Before | Production expansion |
+| --- | --- | --- |
+| Desktop | [Screenshot](screenshots/desktop.png) | [Screenshot](screenshots/expansion/desktop.png) |
+| Tablet | [Screenshot](screenshots/tablet.png) | [Screenshot](screenshots/expansion/tablet.png) |
+| Mobile | [Screenshot](screenshots/mobile.png) | [Screenshot](screenshots/expansion/mobile.png) |
+
+[Mobile hypothetical scenario](screenshots/expansion/mobile-scenario.png) · [Desktop Phoenix chart and fills](screenshots/expansion/desktop-market.png) · [Mobile Phoenix chart and fills](screenshots/expansion/mobile-market.png) · [Tester guide](tester-guide.md)
