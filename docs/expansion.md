@@ -31,9 +31,25 @@ Public authority: `2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot`. The recorded c
 
 ## Provision Helius
 
-Create or retrieve a mainnet project key in the [Helius dashboard](https://dashboard.helius.dev/). Add `HELIUS_API_KEY` to the ignored local file `.env.local` for development. An existing Helius mainnet RPC URL can instead be set as `HELIUS_RPC_URL`. In the owner’s Vercel **wicklatch** project under **julianahonour20-8470s-projects**, use **Settings → Environment Variables**, add the same name as a sensitive **Production** variable and redeploy. These names are server-only and have no `VITE_` prefix. Keep credentials out of commits and browser requests.
+Create or retrieve a mainnet project key in the [Helius dashboard](https://dashboard.helius.dev/). From the WickLatch repository, restrict access to the ignored file and open it in an editor.
 
-After provisioning, run `npm run verify:helius`. It compares finalized Jupiter account bytes and a genuine Phoenix placement transaction through Helius and PublicNode, printing provider slots and match status. Then inspect a live wallet and check the provider and finalized slot in Evidence. No credentials were configured in the relevant production environment at this verification checkpoint, so meaningful Helius reads remain unverified. Public Solana RPC is the primary fallback and PublicNode is the independent keyed-read fallback. OrbitFlare remains optional and unverified. [Helius data documentation](https://www.helius.dev/docs/getting-data)
+```sh
+touch .env.local
+chmod 600 .env.local
+nano .env.local
+```
+
+Add one line named `HELIUS_API_KEY` with the key as its value. Preserve any existing entries. `HELIUS_RPC_URL` is an alternative for an existing private mainnet RPC URL. Keep the credential in the file or a server-side secret store. Vite exposes variables with the `VITE_` prefix to the browser, so leave that prefix off.
+
+In the [WickLatch Vercel project](https://vercel.com/julianahonour20-8470s-projects/wicklatch/settings/environment-variables), choose **Settings → Environment Variables**. Add `HELIUS_API_KEY` as a **Secret** for **Production** only and save it. The variable takes effect on a new production deployment. [Vercel secret variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables)
+
+Run `npm run verify:helius`. The check reads the three Jupiter custodies at finalized commitment through Helius and PublicNode. It compares the owners and recorded layout prefixes and reports full-byte equality separately because mutable account data can change between slots. It also compares both providers' successful Phoenix placement transaction with the recorded slot, signature, block time and program logs. The command prints public addresses, slots and comparison results only. After redeployment, inspect a live wallet and check **Evidence** for the runtime provider and finalized slot. Solana public RPC remains the primary fallback and PublicNode supplies the independent keyed read when OrbitFlare is unset. [Helius data documentation](https://www.helius.dev/docs/getting-data)
+
+## Helius verification
+
+On December 6, 2026 at **21:11:48 UTC**, finalized `getMultipleAccounts` returned the same full account bytes and ownership for all three Jupiter custodies. Helius observed slot **478328719** and PublicNode observed **478328717**. The verification also matched each custody's recorded layout prefix. Finalized `getTransaction` on both providers returned the same successful Phoenix placement at slot **478187663**, including the transaction message, signatures, loaded addresses and expected placement logs. [Sanitized comparison output](../evidence/helius-mainnet.json) · [Phoenix placement transaction](https://explorer.solana.com/tx/5SSdqWRKrReVQvWD9UFKpJtC6BtWiwYW1tTNCjpfC3srmjZzgsjKhQmQS8BjhB3HbYepWbPNrEmt7xknv21LxbWn)
+
+The configured deployment uses the same server-only adapter for wallet inspection. Solana public RPC and the independent PublicNode fallback paths are preserved. OrbitFlare remains optional and unverified.
 
 ## Event fit and validation
 

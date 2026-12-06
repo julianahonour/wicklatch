@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-06T21:11:48.185Z",
+  "commitment": "finalized",
+  "heliusSlot": 478328719,
+  "publicNodeSlot": 478328717,
+  "accountMatch": true,
+  "custody": [
+    {
+      "address": "5Pv3gM9JrFFH883SWAhvJC9RPYmo8UNxuFtv5bMMALkm",
+      "ownerAndLayoutMatch": true,
+      "fullBytesMatch": true
+    },
+    {
+      "address": "AQCGyheWPLeo6Qp9WpYS9m3Qj479t7R636N9ey1rEjEn",
+      "ownerAndLayoutMatch": true,
+      "fullBytesMatch": true
+    },
+    {
+      "address": "7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz",
+      "ownerAndLayoutMatch": true,
+      "fullBytesMatch": true
+    }
+  ],
+  "transaction": {
+    "signature": "5SSdqWRKrReVQvWD9UFKpJtC6BtWiwYW1tTNCjpfC3srmjZzgsjKhQmQS8BjhB3HbYepWbPNrEmt7xknv21LxbWn",
+    "heliusSlot": 478187663,
+    "publicNodeSlot": 478187663,
+    "match": true
+  }
+}
