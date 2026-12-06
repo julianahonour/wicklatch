@@ -1,0 +1,183 @@
+{
+  "commitment": "finalized",
+  "slot": 477973675,
+  "independentSlot": 477973674,
+  "custodies": [
+    {
+      "address": "5Pv3gM9JrFFH883SWAhvJC9RPYmo8UNxuFtv5bMMALkm",
+      "pool": "5BUwFW4nRbftYTDMbgxykoFWqWHPzahFSNAaaaJtVKsq",
+      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+      "prefixBase64": "AbgwUV2DP5E+HiRzxzQGVOuHKQA1FRxAK9DjyXy0JEiG5yA0swtN/CM86kdNbLUT2tQhyC5oH4DtdRJFXfuR/Gg2O5nZFWWC"
+    },
+    {
+      "address": "AQCGyheWPLeo6Qp9WpYS9m3Qj479t7R636N9ey1rEjEn",
+      "pool": "5BUwFW4nRbftYTDMbgxykoFWqWHPzahFSNAaaaJtVKsq",
+      "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+      "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+      "prefixBase64": "AbgwUV2DP5E+HiRzxzQGVOuHKQA1FRxAK9DjyXy0JEiG5yA0swtN/GblGIoTCKHbkLbTHz+9yow98meMgRLf3T0ZLFo8xFeo"
+    },
+    {
+      "address": "7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz",
+      "pool": "5BUwFW4nRbftYTDMbgxykoFWqWHPzahFSNAaaaJtVKsq",
+      "mint": "So11111111111111111111111111111111111111112",
+      "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+      "prefixBase64": "AbgwUV2DP5E+HiRzxzQGVOuHKQA1FRxAK9DjyXy0JEiG5yA0swtN/AabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAAB"
+    }
+  ],
+  "samples": [
+    {
+      "label": "BTC long",
+      "wallet": "79s35SBdf3MENsU39W76CXwLeWnbBNLV824N3ypaGRvM",
+      "accounts": [
+        {
+          "address": "7oW74XhTDCtm2zyN9jL5gRqYLytpqBwnaEDByzSgrWD8",
+          "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+          "space": 216,
+          "base64": "qryP5HpA99Bba1f8JJ4SYyhK8+VARe71Egl8bjKT/iw5jc9lbwQJPj4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038QU2BSGrxPm7sni1bz0WRMuOkZkcJtm040GR3kSTGzj5BTYFIavE+buyeLVvPRZEy46RmRwm2bTjQZHeRJMbOPi6dFGsAAAAALp0UawAAAAAB7Q4p5wkAAABwjKjYAQAAAGTVFTsAAAAAAAAAAAAAAAB0jWw2AAAAAAAAAAAAAAAAmXwcAQAAAAD/AAAAAAAA"
+        },
+        {
+          "address": "DC1bYqGY4j2XKVLgxsedhnit6uf14a5DCoRD6wzc5zH2",
+          "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+          "space": 312,
+          "base64": "DCb6xy6aINhba1f8JJ4SYyhK8+VARe71Egl8bjKT/iw5jc9lbwQJPj4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038QU2BSGrxPm7sni1bz0WRMuOkZkcJtm040GR3kSTGzj5lD79RZGBPUXDrSod1zvT29kKaWZB3lZLPkjRYvEZZy8b6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hd6EUawAAAAB3oRRrAAAAAAAAAAAAAAAAAAAAAAAAAAACAQEAAAABAPG77gkAAAABAAEBACowGA8AAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ],
+      "venue": {
+        "asset": "BTC",
+        "side": "long",
+        "assetMint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+        "positionPubkey": "7oW74XhTDCtm2zyN9jL5gRqYLytpqBwnaEDByzSgrWD8",
+        "sizeUsd": "7929891952",
+        "tpslRequests": [
+          {
+            "positionRequestPubkey": "DC1bYqGY4j2XKVLgxsedhnit6uf14a5DCoRD6wzc5zH2",
+            "requestType": "sl",
+            "desiredMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "desiredToken": "USDC",
+            "collateralUsdDelta": "0",
+            "entirePosition": true,
+            "sizeUsd": "7929891952",
+            "sizePercentage": "100.00",
+            "triggerPriceUsd": "42660000000",
+            "openTime": "1796514167"
+          }
+        ],
+        "markPriceUsd": "43183157943"
+      },
+      "mostRecentStopTransaction": {
+        "slot": 477966385,
+        "signature": "2YuxacrHx3SxfNX6HxUCASBjkJg5MFf5xndeiYg4eQk7uNLrtNep24DUa2QMJnTEJf7q7RV9wKziFVoKeswLMM65",
+        "blockTime": 1796514167
+      }
+    },
+    {
+      "label": "ETH long",
+      "wallet": "52FpYRQUikUR5pcqU4n1dLojGUmagsxGQknuVwKZYgyb",
+      "accounts": [
+        {
+          "address": "GQr97Nq9n27qnm5rPMz2CEW9ULaLCtYaZUBTV7tArs1a",
+          "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+          "space": 216,
+          "base64": "qryP5HpA99A7wRXOverAd68VRoRjp7Fa1TZ4UpYzFSRh2b1gmpIQ5j4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038i6pKSGQibMAiSE3IKB4aFo9c9OgFPxrlBm2Raoi535+LqkpIZCJswCJITcgoHhoWj1z06AU/GuUGbZFqiLnfn1ajFGsAAAAAVqMUawAAAAABb7oKTwAAAACNeqMWGwAAAP6AQsYAAAAAAAAAAAAAAABauSAsAAAAAAAAAAAAAAAAov7uCgIAAAD/AAAAAAAA"
+        },
+        {
+          "address": "CLkmy2D5V3CtRMcJ1ECWK4Sdd2ce1Zcw1ZjuarUmtR91",
+          "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+          "space": 312,
+          "base64": "DCb6xy6aINg7wRXOverAd68VRoRjp7Fa1TZ4UpYzFSRh2b1gmpIQ5j4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038i6pKSGQibMAiSE3IKB4aFo9c9OgFPxrlBm2Raoi535/k+zmfCdaO/Ua4NU1Dp0Pf3CChRD4Od04SrUNtQlzcwcb6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hZqcUawAAAABmpxRrAAAAAAAAAAAAAAAAAAAAAAAAAAACAQEAAAABAEIPTwAAAAABAAEBAJvVhAIAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ],
+      "venue": {
+        "asset": "ETH",
+        "side": "long",
+        "assetMint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+        "positionPubkey": "GQr97Nq9n27qnm5rPMz2CEW9ULaLCtYaZUBTV7tArs1a",
+        "sizeUsd": "116343929485",
+        "tpslRequests": [
+          {
+            "positionRequestPubkey": "CLkmy2D5V3CtRMcJ1ECWK4Sdd2ce1Zcw1ZjuarUmtR91",
+            "requestType": "sl",
+            "desiredMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "desiredToken": "USDC",
+            "collateralUsdDelta": "0",
+            "entirePosition": true,
+            "sizeUsd": "116343929485",
+            "sizePercentage": "100.00",
+            "triggerPriceUsd": "1326400000",
+            "openTime": "1796515686"
+          }
+        ],
+        "markPriceUsd": "1334522892"
+      },
+      "mostRecentStopTransaction": {
+        "slot": 477973484,
+        "signature": "5uk1qBSB441KmdifvhKAb5ZmmAgXKQiCoiEPD6qNJLSK8WfNZm3J9BsbBtXLbzsVRinJ8as5TRNzLpSLtabUi8E2",
+        "blockTime": 1796515686
+      }
+    },
+    {
+      "label": "SOL short",
+      "wallet": "2qmauYJNfxq22jhumguqzQJVNf2iUqfiryYW2goLMSYv",
+      "accounts": [
+        {
+          "address": "BXvLTiCs9ARmw65dQa5tpi937nQy9UjNnqwePABRJCsi",
+          "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+          "space": 216,
+          "base64": "qryP5HpA99AbWfpLTM1H8tKzjuwCndeE5Ny3ZXmWZE851ra3u4EvDz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+ne6As0E6LTEIBia5JsOK80vtGG2zaOl386v0vVRUSabTCmFGsAAAAAMKYUawAAAAACBsRhAwAAAACc9BmbAAAAAOAGwAcAAAAAAAAAAAAAAADLaEUPAAAAAAAAAAAAAAAA4qcimwAAAAD/AAAAAAAA"
+        },
+        {
+          "address": "DvtKphvYJY44Wauej9WZPMCeGGiXrMTS4VJv5zjHY3Q2",
+          "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+          "space": 312,
+          "base64": "DCb6xy6aINgbWfpLTM1H8tKzjuwCndeE5Ny3ZXmWZE851ra3u4EvDz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mcgJmnNKizYIQNDj0Gzutq0dk93LqN9xS3j340ftiiscb6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hTqYUawAAAABOphRrAAAAAAAAAAAAAAAAAAAAAAAAAAACAQIAAAABcKZoAwAAAAABAQEBAH/0GC8AAAAA/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "address": "9ezB98iFvyWmfMVdQqyohsgrLzcpDAk8QUUiAF8WLzBg",
+          "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+          "space": 312,
+          "base64": "DCb6xy6aINgbWfpLTM1H8tKzjuwCndeE5Ny3ZXmWZE851ra3u4EvDz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mcgJmnNKizYIQNDj0Gzutq0dk93LqN9xS3j340ftiiscb6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hTqYUawAAAABOphRrAAAAAAAAAAAAAAAAAAAAAAAAAAACAQIAAAABkDX2AgAAAAABAAEBADqYSxUAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ],
+      "venue": {
+        "asset": "SOL",
+        "side": "short",
+        "assetMint": "So11111111111111111111111111111111111111112",
+        "positionPubkey": "BXvLTiCs9ARmw65dQa5tpi937nQy9UjNnqwePABRJCsi",
+        "sizeUsd": "2602169500",
+        "tpslRequests": [
+          {
+            "positionRequestPubkey": "9ezB98iFvyWmfMVdQqyohsgrLzcpDAk8QUUiAF8WLzBg",
+            "requestType": "tp",
+            "desiredMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "desiredToken": "USDC",
+            "collateralUsdDelta": "0",
+            "entirePosition": true,
+            "sizeUsd": "2602169500",
+            "sizePercentage": "100.00",
+            "triggerPriceUsd": "49690000",
+            "openTime": "1796515406"
+          },
+          {
+            "positionRequestPubkey": "DvtKphvYJY44Wauej9WZPMCeGGiXrMTS4VJv5zjHY3Q2",
+            "requestType": "sl",
+            "desiredMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "desiredToken": "USDC",
+            "collateralUsdDelta": "0",
+            "entirePosition": true,
+            "sizeUsd": "2602169500",
+            "sizePercentage": "100.00",
+            "triggerPriceUsd": "57190000",
+            "openTime": "1796515406"
+          }
+        ],
+        "markPriceUsd": "56692286"
+      },
+      "mostRecentStopTransaction": {
+        "slot": 477972176,
+        "signature": "5B961L7UaGnXfoHHqYy8L1WttqQStgQvVzY2MBsqxxMC2ch8ARGd2HzUPmcbGedb18wkhEDoGdCWGs4HKLgB7iod",
+        "blockTime": 1796515406
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="488" height="142" viewBox="0 0 488 142" fill="none">
+  <rect width="488" height="142" fill="#202922"/>
+  <g transform="translate(60 28)" stroke="#d6e6aa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 5H5v46h9m28-46h9v46h-9M12 28h32M35 17v22"/>
+  </g>
+  <g transform="translate(216 28)" stroke="#d6e6aa" stroke-width="4" stroke-linecap="round">
+    <path d="M10 16v30m18-40v47m18-30v19M5 40h46M20 16h16v17H20z"/>
+  </g>
+  <g transform="translate(372 28)" stroke="#d6e6aa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 29 19 42l15-15M22 26l15-15 13 13M8 49h40"/>
+  </g>
+  <g fill="#f2f3eb" font-family="Instrument Sans, sans-serif" font-size="15" text-anchor="middle">
+    <text x="87" y="111">Split ruler</text>
+    <text x="244" y="111">Price wick</text>
+    <text x="400" y="111">Clasp</text>
+  </g>
+</svg>

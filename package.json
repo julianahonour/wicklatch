@@ -1,0 +1,29 @@
+{
+  "name": "wicklatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node test/coverage.test.ts && node test/api.test.ts",
+    "typecheck": "tsc --noEmit",
+    "verify:evidence": "node scripts/verify-evidence.ts",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@solana/addresses": "8.6.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.6",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

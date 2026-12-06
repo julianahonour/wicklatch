@@ -1,0 +1,7 @@
+# Working product flow
+
+The browser can open a bundled recorded case without any provider request, or run a read-only lookup through a server-side endpoint. The terminal shows every open supported position returned by the scan, the selected position's coverage and pending exits, the finalized slot, and source reconciliation in the evidence view. Share links for live addresses use a URL fragment and perform a new lookup on open. A recorded share link opens the captured case. The scenario inputs reuse the exact evaluator. The live timeline saves discrete observations during the current browser session. The recorded resize timeline links the observed transactions, including the oversized intermediate state.
+
+The watchlist stores public addresses in browser local storage. It rotates through saved addresses once per minute while the tab is visible. Manual refresh is available on every saved address. It shows unavailable reads and marks an existing live inspection stale after refresh failure. Jupiter handoff opens the actual Perps page so the user can select and manage their position there.
+
+The first local Playwright pass checked recorded, full-stop, scenario, evidence, watchlist persistence, invalid address, actual mainnet lookup and refresh. The functional layout fitted browser viewports of 1440, 820 and 390 pixels without horizontal overflow. The production visual pass follows the integration scope and branding decision.

@@ -1,0 +1,348 @@
+{
+  "program": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+  "commitment": "finalized",
+  "programDeploymentSlot": 477642367,
+  "idlAddress": "38GK1i4cQPAxqrbfKX4RRMNfXpKRn5PgLFHVJeXm1C8Y",
+  "idlSha256": "1d90a653a1cc88bddb7c5876acee52d3f26c6b1e3306e0833234020dc6f7d653",
+  "snapshot": {
+    "slot": 477968685,
+    "blockTime": 1796514659,
+    "provider": "Solana public mainnet RPC",
+    "independentSlot": 477968684,
+    "independentProvider": "PublicNode",
+    "accounts": [
+      {
+        "address": "7xS2gz2bTp3fwCC7knJvUWTEU9Tycczu6VhJYKgi1wdz",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 2000,
+        "base64": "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"
+      },
+      {
+        "address": "CxbHsCi1uJhK8EiegDDnUkG6Lzq5aZ3AsJLipsAmVu8f",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99Bs5sTMWsEwpikLNn9xKbLCIDI5psW1G0NjQuawgLsWlT4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+lnWV3YRsAH8miW8q7TG6e1X9EszBWOCwB6nY/oRraf6fY0FGsAAAAAO4MUawAAAAABO35LAwAAAADuz+ZPBgAAAC6UFQgAAAAAAAAAAAAAAABepPdAAAAAAAAAAAAAAAAAkrGoL3IAAAD/AAAAAAAA"
+      },
+      {
+        "address": "BVAbLbM4rwGG2tCdSerBEowD3Sq2T1fG73jMfwvhBEoQ",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 312,
+        "base64": "DCb6xy6aINhs5sTMWsEwpikLNn9xKbLCIDI5psW1G0NjQuawgLsWlT4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mxrkX9xv6aBICeIM44h5iY+BfwfS+Yl8+HHsTp3yVLzAabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAABYoMUawAAAABigxRrAAAAANzxFxcDAAAAAAAAAAAAAAACAQEAAAABoM9LAwAAAAABAAEAALeHYQIAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "address": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99Ail3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+lnWV3YRsAH8miW8q7TG6e1X9EszBWOCwB6nY/oRraf6TxtE2sAAAAAd6EUawAAAAABYUpYAwAAAAC6qgATAAAAANsazQMAAAAA8xE4AAAAAAAYGfhAAAAAAAAAAAAAAAAAuJyeUgEAAAD/AAAAAAAA"
+      },
+      {
+        "address": "7y1EPpsfVNwdyqbAG2pMFgsAZ49QcgB33xb4zgYAz9Cg",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 312,
+        "base64": "DCb6xy6aINgil3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mpcGSWq0pVwVQiWxulUlDoOdJu9TyLk5k1rxOm1uvHfgabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAABY24TawAAAABjbhNrAAAAAPDpnxIAAAAAAAAAAAAAAAACAQEAAAABQNLfAwAAAAABAQEAALKphjYAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "address": "EpdZq3wwadM6h9Z6hNTQkRmREv9m8sjaU5XuhNozNkTo",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 312,
+        "base64": "DCb6xy6aINgil3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mpcGSWq0pVwVQiWxulUlDoOdJu9TyLk5k1rxOm1uvHfgabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAABY24TawAAAABjbhNrAAAAAFBWuxEAAAAAAAAAAAAAAAACAQEAAAAB4AgeAwAAAAABAAEAAKPE5y0AAAAA9wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "address": "CX4UTuSJ37CZuekuHqWvzdr45xNpdRK8MFMyaCiB5Bv9",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99AAr5N0uzDsaVXuesz08hPJmlapsasNrIRTHJAb+TPz9T4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+lnWV3YRsAH8miW8q7TG6e1X9EszBWOCwB6nY/oRraf6R2aFGsAAAAANZ4UawAAAAAB4R9XAwAAAABQ8+6eCAAAAJqKLBkAAAAAAAAAAAAAAACPDPhAAAAAAAAAAAAAAAAA0xhi1JkAAAD8AAAAAAAA"
+      },
+      {
+        "address": "4cAHob1ZmcL9G2LNMCLrT8hBo6uBXeDsQJQjVKdvhdUY",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 312,
+        "base64": "DCb6xy6aINgAr5N0uzDsaVXuesz08hPJmlapsasNrIRTHJAb+TPz9T4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mrI+hxPdLNIkHGYRzj1nlETbdK2WNERy2OFKv5Lr74ksb6evO+2606PWXzaqvJdDGxu+TC0vbg5HymAgNFL11hiaIUawAAAACJohRrAAAAAAAAAAAAAAAAAAAAAAAAAAACAQEAAAABwMNaAwAAAAABAAEBAOMv+DQAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    ]
+  },
+  "walletScan": {
+    "slot": 477969087,
+    "owner": "3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ",
+    "accounts": [
+      {
+        "address": "415iPrASTPPgwHo5ZgRtJrvqN4NZ7YuorTwKKjGpqWyY",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99Ail3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038i6pKSGQibMAiSE3IKB4aFo9c9OgFPxrlBm2Raoi535/e6As0E6LTEIBia5JsOK80vtGG2zaOl386v0vVRUSabZ95D2sAAAAAZHwPawAAAAAC4s31YgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACHWzwPAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAA"
+      },
+      {
+        "address": "7y1EPpsfVNwdyqbAG2pMFgsAZ49QcgB33xb4zgYAz9Cg",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 312,
+        "base64": "DCb6xy6aINgil3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mpcGSWq0pVwVQiWxulUlDoOdJu9TyLk5k1rxOm1uvHfgabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAABY24TawAAAABjbhNrAAAAAPDpnxIAAAAAAAAAAAAAAAACAQEAAAABQNLfAwAAAAABAQEAALKphjYAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "address": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99Ail3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+lnWV3YRsAH8miW8q7TG6e1X9EszBWOCwB6nY/oRraf6TxtE2sAAAAAd6EUawAAAAABYUpYAwAAAAC6qgATAAAAANsazQMAAAAA8xE4AAAAAAAYGfhAAAAAAAAAAAAAAAAAuJyeUgEAAAD/AAAAAAAA"
+      },
+      {
+        "address": "CdATCifbBn1WYnammunqVnqAinP1fqSssfzinZKaX7ZF",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99Ail3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038QU2BSGrxPm7sni1bz0WRMuOkZkcJtm040GR3kSTGzj5BTYFIavE+buyeLVvPRZEy46RmRwm2bTjQZHeRJMbOPiYmE2sAAAAAgiYTawAAAAABH6wQOAsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2uWY2AAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAA"
+      },
+      {
+        "address": "EpdZq3wwadM6h9Z6hNTQkRmREv9m8sjaU5XuhNozNkTo",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 312,
+        "base64": "DCb6xy6aINgil3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+mpcGSWq0pVwVQiWxulUlDoOdJu9TyLk5k1rxOm1uvHfgabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAABY24TawAAAABjbhNrAAAAAFBWuxEAAAAAAAAAAAAAAAACAQEAAAAB4AgeAwAAAAABAAEAAKPE5y0AAAAA9wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      {
+        "address": "GKKLu5gvBM9LwEs2noUPJJ4wFtjnt38XUv2KRiRBe3aV",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99Ail3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038Z1ld2EbAB/JolvKu0xuntV/RLMwVjgsAep2P6Ea2n+ne6As0E6LTEIBia5JsOK80vtGG2zaOl386v0vVRUSabTdsE2sAAAAAs3ITawAAAAAC0flJAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACveEMPAAAAAAAAAAAAAAAAAAAAAAAAAAD9AAAAAAAA"
+      },
+      {
+        "address": "HsagJ4pgbSAbrMApKLMzxxxvPnvxsGX8XfqjeuW6oYo3",
+        "owner": "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu",
+        "space": 216,
+        "base64": "qryP5HpA99Ail3cj/IXnxVECUuXW5Rgadt7sBDujM9autnt7mHj7jz4eJHPHNAZU64cpADUVHEAr0OPJfLQkSIbnIDSzC038i6pKSGQibMAiSE3IKB4aFo9c9OgFPxrlBm2Raoi535+LqkpIZCJswCJITcgoHhoWj1z06AU/GuUGbZFqiLnfn3AqEWsAAAAAEV0RawAAAAABjtmLXQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4RBQsAAAAAAAAAAAAAAAAAAAAAAAAAAD7AAAAAAAA"
+      }
+    ]
+  },
+  "venue": {
+    "endpoint": "https://perps-api.jup.ag/v2/positions",
+    "positions": [
+      {
+        "asset": "SOL",
+        "side": "long",
+        "assetMint": "So11111111111111111111111111111111111111112",
+        "positionPubkey": "CxbHsCi1uJhK8EiegDDnUkG6Lzq5aZ3AsJLipsAmVu8f",
+        "sizeUsd": "27110330350",
+        "tpslRequests": [
+          {
+            "positionRequestPubkey": "BVAbLbM4rwGG2tCdSerBEowD3Sq2T1fG73jMfwvhBEoQ",
+            "requestType": "sl",
+            "desiredMint": "So11111111111111111111111111111111111111112",
+            "desiredToken": "SOL",
+            "collateralUsdDelta": "0",
+            "entirePosition": false,
+            "sizeUsd": "13272347100",
+            "sizePercentage": "49.00",
+            "triggerPriceUsd": "55300000",
+            "openTime": "1796506466"
+          }
+        ]
+      },
+      {
+        "asset": "SOL",
+        "side": "long",
+        "assetMint": "So11111111111111111111111111111111111111112",
+        "positionPubkey": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+        "sizeUsd": "318810810",
+        "tpslRequests": [
+          {
+            "positionRequestPubkey": "7y1EPpsfVNwdyqbAG2pMFgsAZ49QcgB33xb4zgYAz9Cg",
+            "requestType": "tp",
+            "desiredMint": "So11111111111111111111111111111111111111112",
+            "desiredToken": "SOL",
+            "collateralUsdDelta": "0",
+            "entirePosition": false,
+            "sizeUsd": "312470000",
+            "sizePercentage": "99.00",
+            "triggerPriceUsd": "65000000",
+            "openTime": "1796435555"
+          },
+          {
+            "positionRequestPubkey": "EpdZq3wwadM6h9Z6hNTQkRmREv9m8sjaU5XuhNozNkTo",
+            "requestType": "sl",
+            "desiredMint": "So11111111111111111111111111111111111111112",
+            "desiredToken": "SOL",
+            "collateralUsdDelta": "0",
+            "entirePosition": false,
+            "sizeUsd": "297490000",
+            "sizePercentage": "94.00",
+            "triggerPriceUsd": "52300000",
+            "openTime": "1796435555"
+          }
+        ]
+      },
+      {
+        "asset": "SOL",
+        "side": "long",
+        "assetMint": "So11111111111111111111111111111111111111112",
+        "positionPubkey": "CX4UTuSJ37CZuekuHqWvzdr45xNpdRK8MFMyaCiB5Bv9",
+        "sizeUsd": "37026198352",
+        "tpslRequests": [
+          {
+            "positionRequestPubkey": "4cAHob1ZmcL9G2LNMCLrT8hBo6uBXeDsQJQjVKdvhdUY",
+            "requestType": "sl",
+            "desiredMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "desiredToken": "USDC",
+            "collateralUsdDelta": "0",
+            "entirePosition": true,
+            "sizeUsd": "37026198352",
+            "sizePercentage": "100.00",
+            "triggerPriceUsd": "56280000",
+            "openTime": "1796514441"
+          }
+        ]
+      }
+    ]
+  },
+  "history": [
+    {
+      "label": "Position opened",
+      "signature": "3CEd1FMGKiebdWjUD1m96ZdCreVytopvPCs4mHtznu3VB5W1yQd4homrQom4hjgFFNZAzFwcHrRLVKVn7qXxPn1F",
+      "slot": 477597309,
+      "blockTime": 1796435261,
+      "success": true,
+      "events": [
+        {
+          "name": "InstantIncreasePositionEvent",
+          "instructionIndex": 8,
+          "rawBase58": "aHBC172jtgj79G3xr9DTfaaBuBNSCapzxkVZWArZ6g8iV1jX9q7bXwFVgtmAjtNfdi1tZinMQG7b4s2RmaSgcXNQpHJDaqoTBHM5brCuHEjvTEfjMQAS3r8iGpTLVjeSuMK7iKB36nyK8rPxgk9xScBVnx7P7g73Cq8tR5CCJ3hJgGdjVcjav7bsT7LjnoZEPD8nj13cX6xU1PCtBHGHGzkSDuyRj8mFsucgU2b4XQKjkaPZEUrwjet1hCSkEjedg9g1dDAnY2RvaVUCg3wrFWhQuRo9btCjHacZUBSPquD22nXvWhV8LAyHGfzPAu5CQQSPPeBCgyHt4VgFGDZcBLSHjdeFYdMdZvyLv1CJiyeNFjpRrMxQL91CRjMzk1BHBm2GycjqqtN1mNadCvuELYMtzrr2hHs7Gs",
+          "fields": {
+            "positionKey": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+            "positionSizeUsd": "413734510",
+            "sizeUsdDelta": "413734510",
+            "openTime": 1796435260
+          }
+        }
+      ],
+      "stopInTransactionKeys": false
+    },
+    {
+      "label": "Stop and take-profit created",
+      "signature": "3mFHDr9zbYmDJrh1ZVyWJKw4vqfSXyQfR3jE6nPVk7trqXAJz5LbBR4rFNztitarnacc9BhE8Y9QnCsCpZGjVzAL",
+      "slot": 477598696,
+      "blockTime": 1796435556,
+      "success": true,
+      "events": [
+        {
+          "name": "InstantCreateTpslEvent",
+          "instructionIndex": 5,
+          "rawBase58": "n5Uk7MBThkspq6mScdxmYE2fJT63iHEsh2EMWf3LtrFZQkqeAdz4jzLCeUAbHaEQVjZ7mghwTVEgZZW6yKFe7x7tkxdR41cyr7D2XCLVSsbGYJVUU3TY6YfSNKC39GwFEjwQ2kyMvLkew8jV5TL4sbiZyv2bhmxWgwKThYiLP5i9CdcXFjDjkZey84GRkPgXmQurMYVu48rxzop6TQ1ytKrGMoDoFRVhYUAbXQaVM3PJK52WEWxGrZ87ViKY3o59mPeK6azV63pEa4F95Hm94LpgubesacaFVsGih7k7FuF2qgHvgtqiWBuNhAxBKC6gnbTFjBWcbmuNw4guBdXJ8rJBM8vR2MJFTL65Ph4X5VYWJNZAnhdvMdzvT4gQRVByqoh9fxWYHipW1LdqNLa6pLX",
+          "fields": {
+            "positionKey": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+            "sizeUsdDelta": "312470000",
+            "positionRequestKey": "7y1EPpsfVNwdyqbAG2pMFgsAZ49QcgB33xb4zgYAz9Cg",
+            "entirePosition": false,
+            "openTime": 1796435555
+          }
+        },
+        {
+          "name": "InstantCreateTpslEvent",
+          "instructionIndex": 6,
+          "rawBase58": "n5Uk7MBThkspq6mScdxmYE2fJT63iHEsh2EMWf3LtrFZQkqeAdz4jzLCeUAbHaEQVjZ7mghwTVEgZZW6yKFe7x7tkxdR41cyr7D2XCLVSsbGYJVUU3TY6YfSNKC39GwFEjwQ2kyMvLkew8jV5TL4sbiZyv2bhmxWgwKThYiLP5i9CdcXFjDjkZey84GRkPgXmQurMYVu48rxzop6TQ1ytKrGMoDoFRVhYUAbXQaVM3PJK52WEWxGrZ87ViKY3o59mPeK6azV63pEa4F95Hm94LpgubesagC2u6VaVno7po97ZrshKB8qEjUBvjthKHjU3qy8s1yHbP6tvkT4yqM7JWoxbKuk9kmzarB225hatwikpTcY45PgtDccqNs2DGhc3LeJHS5KZ3ZpuvYmYsoH4rT",
+          "fields": {
+            "positionKey": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+            "sizeUsdDelta": "297490000",
+            "positionRequestKey": "EpdZq3wwadM6h9Z6hNTQkRmREv9m8sjaU5XuhNozNkTo",
+            "entirePosition": false,
+            "openTime": 1796435555
+          }
+        }
+      ],
+      "stopInTransactionKeys": true
+    },
+    {
+      "label": "Position reduced",
+      "signature": "FprtdJssXj4uQALDSsWcgngrzA25LkjcDLB1L5XwbNRY7T7X8cvFF7yaotfZVyd7bhC7WsSiZubDzY4zpuo1gNf",
+      "slot": 477964413,
+      "blockTime": 1796513742,
+      "success": true,
+      "events": [
+        {
+          "name": "InstantDecreasePositionEvent",
+          "instructionIndex": 5,
+          "rawBase58": "zDJAuzRrMAF6NEvYj7Fk8Guw7CEA9LVHT8Hr4pBQUFdu4MmnSxC6evoKZ4dr7ZozfPVpWnSgFW5gbxPRRPLLQofWmb2ehhF6TTsj1sTEMgMNWA6NLPCf3wfSX7XfJLUbx8NdFdNnnurHatZ4FTNKDVZXd981zANsU6wybiLQPPtc2vJpktYVZdRKYVUwkryrNzWxq9a4YPvmNBxGhBP8PFLb9DYj8tKzcxAaKPnNf1RVwVNDYG3Ua4AAJzP59kkTiqWy236zu2sTEkruQXQB71qqZS4nnrwuiDfxp7gTMQvKVYfzEYEfua89rXPKPwfUVfNXFonBKZVonNVid6RqY5nCNxcodDmoxPADgy5fSyfZPbGhexKJNJsENP1en5MTV2jK124zrgarCSVscCB7qPLpEEBmssuK1AqzYj2VWEvHf6WGFpPnwC5Xxc6phprN7nku3wrZbQJTPpeRPAxvSgKGv3wQxrVfqDJpgMCyLcsGUPAB3MuTAdPArBcs",
+          "fields": {
+            "positionKey": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+            "positionSizeUsd": "38684510",
+            "sizeUsdDelta": "375050000",
+            "openTime": 1796513742
+          }
+        }
+      ],
+      "stopInTransactionKeys": false
+    },
+    {
+      "label": "Position increased",
+      "signature": "uo5TPVmipn9QgTyyTGcS7XtkZC8YWrEwpcpNUxSUXp9hVL8R1JnvwYmaSLJkP1eaXvFAjSoCPdKMcUz22CCdYyB",
+      "slot": 477966385,
+      "blockTime": 1796514167,
+      "success": true,
+      "events": [
+        {
+          "name": "InstantIncreasePositionEvent",
+          "instructionIndex": 8,
+          "rawBase58": "aHBC172jtgj79G3xr9DTfaaBuBNSCapzxkVZWArZ6g8iV1jX9q7bXwFVgtmAjtNfdi1tZinMQG7b4s2RmaSgcXNQpHJDaqoTBHM5brCuHEjvTEfjMQAS3r8iGpTLVjeSuMK7iKB36nyK8rPxgk9xScBVnxAS8zhRvgXc82gs2kZr82xoDGwjEcAMbyi7a9Jeh9U9f2hcoW1nwSGd4CywCcx1mAaYR8yNmNUBFrShK96L7FjPzh4oBiP6vaUDxEG1XVtWNjBcrkxpjXtfDkTAzCVQh9LUfVStNU2vNbEAGeFSZS6hBNWnmdJnK6KfLvNaZGsy4jDE8BPVb7ijSbVbTfhnBS9y5xwW3pXp697VPXs35DwxuPHkGQJgsabasqBnedYa8U42KPyQRAeuzsEEUvEJRvpFRajCfy",
+          "fields": {
+            "positionKey": "CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV",
+            "positionSizeUsd": "318810810",
+            "sizeUsdDelta": "280126300",
+            "openTime": 1796514167
+          }
+        }
+      ],
+      "stopInTransactionKeys": false
+    }
+  ],
+  "fullStopHistory": [
+    {
+      "label": "Full-position stop created",
+      "signature": "3MnVHLCoFtJCcucCENJTkcd3cZzuJeJTjaZabRGh2jqymgGxAw5Jo6Te4HfHhGJkiJDCXGs37FMtFuwW2pXg8Q6a",
+      "slot": 477966978,
+      "blockTime": 1796514294,
+      "success": true,
+      "events": [
+        {
+          "name": "InstantCreateTpslEvent",
+          "instructionIndex": 5,
+          "rawBase58": "n5Uk7MBThkspq6mScdxmYDpNodiDSxJkeLwkrTMK22fpFcGPvMbAdhHL7FSqDvRYqhUjdh64Fp6bwjCvVP14VV7SaATuWzaf3rh6bF4oPKQ25mg1Rpvn2zEuLB6Q2kki7aZmwKGtW3As9p7gkd131Sc2mqTx23rApxerqiGhHVkUjMu4hdy8uxGAz1pTfDeydebyQzvN3YqhqfjzdSJMvoDzpYWmd6aJ5RtRcDQfb38dbwbrG6WZ6gRTedXPbAA1Kdg2ivvExberx19ibm7Rd4Y3hwrSMGCTCU4j9gKCmzxyR8GAe87o6pNVkYK9dXbgMCGs2njfjuwAHSNgZ8pWCQPVjX1ZKFGn9voE3qqhKJyUCiExGg4Q6FCBW8G3VrAv2A4nQDtCiEkRDxkYXqaScYP",
+          "fields": {
+            "positionKey": "CX4UTuSJ37CZuekuHqWvzdr45xNpdRK8MFMyaCiB5Bv9",
+            "sizeUsdDelta": "0",
+            "positionRequestKey": "4cAHob1ZmcL9G2LNMCLrT8hBo6uBXeDsQJQjVKdvhdUY",
+            "entirePosition": true,
+            "openTime": 1796514294
+          }
+        }
+      ],
+      "stopInTransactionKeys": true
+    },
+    {
+      "label": "Stop closed and recreated",
+      "signature": "41FqpQJLbD2zXy3eqCBL88AhuZNTxA9qhM8zKuuGTnRgdL7k2GdDC8ixTzfkMt88d5heuaDpCz4hL9rQbETPHyyX",
+      "slot": 477967663,
+      "blockTime": 1796514441,
+      "success": true,
+      "events": [
+        {
+          "name": "ClosePositionRequestEvent",
+          "instructionIndex": 5,
+          "rawBase58": "tLqhFXrdn47w8G8FTL3LYCJ1TyaPYHrL4jD5qr4EpFke1MNt1FrXGPufwJqQ7JKwZUFWq6DKJZBZxGtsAhxLHDFpULmBWRr8n79z74UnTimc2FSbxDW1BEvrm3tq25jPGL8z9DY5p7xhTjHxmrUnMjqSwQPTKA6GDvfbzu3y16cinK9KDvcDCB1",
+          "fields": {
+            "positionRequestKey": "4cAHob1ZmcL9G2LNMCLrT8hBo6uBXeDsQJQjVKdvhdUY",
+            "entirePosition": true,
+            "openTime": 1796514294,
+            "executed": false
+          }
+        },
+        {
+          "name": "InstantCreateTpslEvent",
+          "instructionIndex": 6,
+          "rawBase58": "n5Uk7MBThkspq6mScdxmYDpNodiDSxJkeLwkrTMK22fpFcGPvMbAdhHL7FSqDvRYqhUjdh64Fp6bwjCvVP14VV7SaATuWzaf3rh6bF4oPKQ25mg1Rpvn2zEuLB6Q2kki7aZmwKGtW3As9p7gkd131Sc2mqTx23rApxerqiGhHVkUjMu4hdy8uxGAz1pTfDeydebyQzvN3YqhqfjzdSJMvoDzpYWmd6aJ5RtRcDQfb38dbwbrG6WZ6gRTedXPbAA1Kdg2ivvExberx19ibm7Rd4Y3hwrSMGCTCU4j9gKCmzxyR8GAe87o6pNVkYK9dXbgMCGs2njfjuwAHSNgZ8pWCQPVjX1ZKFGn9voE3qqhKJyUCiExGg4Q6FCBW8G3VrAv2A4nQDtCiEkQujMRVioWFXu",
+          "fields": {
+            "positionKey": "CX4UTuSJ37CZuekuHqWvzdr45xNpdRK8MFMyaCiB5Bv9",
+            "sizeUsdDelta": "0",
+            "positionRequestKey": "4cAHob1ZmcL9G2LNMCLrT8hBo6uBXeDsQJQjVKdvhdUY",
+            "entirePosition": true,
+            "openTime": 1796514441
+          }
+        }
+      ],
+      "stopInTransactionKeys": true
+    }
+  ]
+}

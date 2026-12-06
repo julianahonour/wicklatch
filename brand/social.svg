@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="WickLatch stop coverage, recorded Jupiter SOL long at 93.31 percent">
+  <rect width="1200" height="630" fill="#202922"/>
+  <path d="M60 117h1080M60 559h1080" stroke="#59665a"/>
+  <g transform="translate(60 47)">
+    <rect width="44" height="44" rx="10" fill="#d6e6aa"/>
+    <path d="M14 11H9v22h5m16-22h5v22h-5M13 22h18m-6-6v12" stroke="#202922" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <g font-family="Instrument Sans, sans-serif">
+    <text x="121" y="78" font-weight="700" font-size="28" fill="#f1f3e9">WickLatch</text>
+    <text x="60" y="212" font-weight="700" font-size="64" letter-spacing="-1.5" fill="#f1f3e9">See what your stops cover.</text>
+    <text x="60" y="264" font-size="26" fill="#bdc9bb">Position and stop evidence for Jupiter Perps</text>
+    <text x="60" y="358" font-size="23" fill="#bdc9bb">Set to close</text>
+    <text x="1140" y="358" text-anchor="end" font-size="23" fill="#bdc9bb">Remaining notional</text>
+    <text x="60" y="504" font-size="46" font-weight="700" fill="#d6e6aa">$297.49</text>
+    <text x="1140" y="504" text-anchor="end" font-size="46" font-weight="700" fill="#f5cfa3">$21.32</text>
+    <text x="60" y="602" font-size="20" fill="#bdc9bb">Recorded SOL long</text>
+    <text x="1140" y="602" text-anchor="end" font-size="20" fill="#bdc9bb">Finalized slot 477,968,685</text>
+  </g>
+  <defs><clipPath id="rail"><rect x="60" y="378" width="1080" height="57" rx="7"/></clipPath></defs>
+  <g clip-path="url(#rail)">
+    <rect x="60" y="378" width="1080" height="57" fill="#e5b98d"/>
+    <rect x="60" y="378" width="1007.748" height="57" fill="#d6e6aa"/>
+    <path d="M327 378v57m270-57v57m270-57v57" stroke="#202922" opacity=".33"/>
+    <text x="78" y="416" font-family="Instrument Sans, sans-serif" font-size="27" font-weight="700" fill="#202922">93.31%</text>
+  </g>
+</svg>

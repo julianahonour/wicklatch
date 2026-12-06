@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="52" viewBox="0 0 204 52" role="img" aria-labelledby="title">
+  <title id="title">WickLatch</title>
+  <g id="symbol">
+    <rect x="3" y="4" width="44" height="44" rx="10" fill="#d6e6aa"/>
+    <path d="M17 15h-5v22h5m16-22h5v22h-5M16 26h18m-6-6v12" stroke="#202922" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <text id="wordmark" x="58" y="35" font-family="Instrument Sans" font-size="29" font-weight="700" letter-spacing="-0.9" fill="#f1f3e9">WickLatch</text>
+</svg>
