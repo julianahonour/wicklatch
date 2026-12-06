@@ -14,7 +14,7 @@ The recorded Jupiter SOL long grew from $38.684510 to $318.810810 while its fixe
 
 ## Solana and infrastructure
 
-The wallet lookup reads finalized Solana accounts, checks ownership and layout, links each stop to its position, and reconciles the result with venue data. Helius is configured as primary RPC, with Solana public RPC as the fallback and PublicNode as an independent comparison. In a repeatable check, Helius and PublicNode returned identical full bytes for three Jupiter custody accounts and matching finalized data for a real Phoenix conditional-stop placement. [Technical verification](expansion.md#helius-verification)
+The wallet lookup reads finalized Solana accounts, checks ownership and layout, links each stop to its position, and reconciles the result with venue data. Signed-out production lookups on both venues used Helius for finalized reads and matched PublicNode. Solana public RPC remains the automatic fallback. In a repeatable check, Helius and PublicNode returned identical full bytes for three Jupiter custody accounts and matching finalized data for a real Phoenix conditional-stop placement. [Technical verification](expansion.md#helius-verification)
 
 WickLatch uses Jupiter and Phoenix market and position data. Phoenix coverage stays unknown for unresolved fixed, linked, legacy or overlapping stops. No recruited trader feedback or bounty qualification is claimed.
 

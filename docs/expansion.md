@@ -49,7 +49,9 @@ Run `npm run verify:helius`. The check reads the three Jupiter custodies at fina
 
 On December 6, 2026 at **21:11:48 UTC**, finalized `getMultipleAccounts` returned the same full account bytes and ownership for all three Jupiter custodies. Helius observed slot **478328719** and PublicNode observed **478328717**. The verification also matched each custody's recorded layout prefix. Finalized `getTransaction` on both providers returned the same successful Phoenix placement at slot **478187663**, including the transaction message, signatures, loaded addresses and expected placement logs. [Sanitized comparison output](../evidence/helius-mainnet.json) · [Phoenix placement transaction](https://explorer.solana.com/tx/5SSdqWRKrReVQvWD9UFKpJtC6BtWiwYW1tTNCjpfC3srmjZzgsjKhQmQS8BjhB3HbYepWbPNrEmt7xknv21LxbWn)
 
-The configured deployment uses the same server-only adapter for wallet inspection. Solana public RPC and the independent PublicNode fallback paths are preserved. OrbitFlare remains optional and unverified.
+On the [production Helius deployment](https://vercel.com/julianahonour20-8470s-projects/wicklatch/5g8GeB36gVoD9gTZuhuS7YZVLeow), signed-out wallet requests returned **Helius** as primary and **PublicNode matched** for Jupiter at finalized slot **478329803** and Phoenix at **478329807**. Another Phoenix lookup used Helius and correctly reported that its independent comparison was unavailable. The public HTML marker matched deployed commit `9c4c7b12a2a761ceb66afd565d10c678bdb2d433`. The checked HTML, frontend assets and inspection responses contained no credential. [Production capture](../evidence/helius-mainnet.json)
+
+A local outage check pointed the primary provider at an unavailable loopback endpoint. Both venue adapters used **Solana public RPC** and matched **PublicNode**. OrbitFlare remains optional and unverified.
 
 ## Event fit and validation
 

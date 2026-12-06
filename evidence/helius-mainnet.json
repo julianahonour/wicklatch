@@ -26,5 +26,56 @@
     "heliusSlot": 478187663,
     "publicNodeSlot": 478187663,
     "match": true
+  },
+  "production": {
+    "origin": "https://wicklatch-rouge.vercel.app",
+    "marker": "9c4c7b12a2a761ceb66afd565d10c678bdb2d433",
+    "checkedAt": "2026-12-06T21:15:40.641Z",
+    "checkedPublicAssets": 2,
+    "credentialAbsentFromCheckedResponses": true,
+    "inspections": [
+      {
+        "venue": "Jupiter",
+        "wallet": "3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ",
+        "httpStatus": 200,
+        "mode": "live",
+        "checkedAt": "2026-12-06T21:15:40.517Z",
+        "commitment": "finalized",
+        "slot": 478329803,
+        "chain": "Helius",
+        "independentProvider": "PublicNode",
+        "independent": "matched",
+        "independentSlot": 478329803,
+        "positions": 2
+      },
+      {
+        "venue": "Phoenix",
+        "wallet": "AwXpeNEGS8rCQdPe5ZY54dL3zjMh1E2tGFxeuPJobWnd",
+        "httpStatus": 200,
+        "mode": "live",
+        "checkedAt": "2026-12-06T21:15:40.882Z",
+        "commitment": "finalized",
+        "slot": 478329805,
+        "chain": "Helius",
+        "independentProvider": "PublicNode",
+        "independent": "unavailable",
+        "independentSlot": null,
+        "positions": 1
+      },
+      {
+        "venue": "Phoenix",
+        "wallet": "BdHBxJjFrR8Ra6wQfp3P5VyinXm7u2EcJ1CRwtN38BBA",
+        "httpStatus": 200,
+        "mode": "live",
+        "checkedAt": "2026-12-06T21:15:41.302Z",
+        "commitment": "finalized",
+        "slot": 478329807,
+        "chain": "Helius",
+        "independentProvider": "PublicNode",
+        "independent": "matched",
+        "independentSlot": 478329807,
+        "positions": 2
+      }
+    ]
   }
 }
