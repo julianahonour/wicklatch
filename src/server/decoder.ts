@@ -117,9 +117,9 @@ export function decodeAccount(raw: RawAccount): DecodedAccount {
     const openedAt = r.timestamp();
     const updatedAt = r.timestamp();
     const side = r.side();
-    r.u64();
+    const entryPriceUsd = r.u64();
     const sizeUsd = r.u64();
-    return { kind: 'position', value: { address: accountAddress, wallet, pool, custody, collateralCustody, openedAt, updatedAt, side, sizeUsd } };
+    return { kind: 'position', value: { address: accountAddress, wallet, pool, custody, collateralCustody, openedAt, updatedAt, side, sizeUsd, entryPriceUsd } };
   }
   if (tag.equals(REQUEST) && bytes.length === 312) {
     const wallet = r.pubkey();

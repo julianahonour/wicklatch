@@ -1,6 +1,6 @@
 # WickLatch
 
-**See how much of your Jupiter perp position your stop-loss orders are configured to close.**
+**See how much of your perp position your stop-loss orders are configured to close.**
 
 [Open WickLatch](https://wicklatch-rouge.vercel.app/) · [Open the verified case and evidence](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Owner acceptance report](docs/owner-acceptance.md) · [Manual test checklist](docs/owner-test.md) · [Three-minute tester guide](docs/tester-guide.md)
 
@@ -17,8 +17,9 @@ Earlier, a reduction left **$38.684510** of position notional with the same fixe
 ## Try it
 
 - Open the recording to see the position, exit orders, resize timeline and evidence. The selector has a second partial example and an entire-position stop.
-- Set the hypothetical position size to **$500** with the fixed stop at **$297.49**. It recalculates to **59.5%** configured coverage.
+- Open **What if?** and choose **$500 position, $250 stop** for **50%** coverage and **$250** remaining. The $500 example with its original $297.49 stop shows **59.5%**.
 - Inspect a public Solana address for supported SOL, BTC and ETH positions, long or short. Save addresses locally, refresh, inspect evidence, or open Jupiter to manage the position. Lookup needs no wallet connection.
+- Switch to Phoenix for the recorded BTC and SOL case, public wallet inspection, Phoenix execution candles, mark and funding data, and recent Solana-linked fills. [Phoenix evidence and capability limits](docs/expansion.md#phoenix)
 - Live lookups show the checked time, slot and source status. The recorded case remains available even if providers are unavailable.
 
 [Phone](docs/screenshots/mobile.png) · [Tablet](docs/screenshots/tablet.png) · [Live lookup](docs/screenshots/live.png) · [What-if](docs/screenshots/what-if.png)
@@ -29,7 +30,7 @@ The React and TypeScript terminal sends the public address to a Vercel read func
 
 The evaluator uses exact integer millionths of USD on the program's position notional basis. A long stop triggers at or below its configured level and a short stop at or above. An entire-position stop uses remaining position size at execution. A fixed stop uses the decoded `sizeUsdDelta`. For one reconciled eligible stop that fits, configured scope divided by current notional is the coverage percentage. The remaining notional is the difference. With unresolved orders, missing reconciliation, or an oversized fixed stop, coverage is unknown. Several stops can interact. Their individual amounts remain visible and the engine leaves combined coverage unknown.
 
-Order execution is conditional. Partial exits can be intentional. The checked Jupiter mark provides price context, separate from the request trigger and its execution. A live timeline only captures observations in the browser session, and an evidence link for a live wallet runs a new read. The watchlist is browser-local and refreshes only while the tab is visible. Jupiter beta markets and Phoenix are outside the shipped adapter.
+Order execution is conditional. Partial exits can be intentional. The checked Jupiter mark provides price context, separate from the request trigger and its execution. A live timeline only captures observations in the browser session, and an evidence link for a live wallet runs a new read. The watchlist is browser-local and refreshes only while the tab is visible. Jupiter beta markets are outside the JLP adapter. The separate Phoenix adapter derives position and order PDAs, verifies the live venue state against finalized accounts, and evaluates unattached 100% position-scoped stops. Linked, fixed and unresolved Phoenix requests leave coverage unknown.
 
 [Replay and protocol evidence](docs/phase-0.md#reproduce) · [Raw accounts and events](evidence/jupiter-mainnet.json) · [BTC, ETH and SOL-short fixtures](evidence/jupiter-markets.json) · [Integration limits](docs/phase-3.md) · [Release verification](docs/phase-5.md)
 
@@ -46,7 +47,7 @@ npm run verify:evidence
 npm run build
 ```
 
-Optional server secrets are listed in [.env.example](.env.example). Use `.env.local` for local development and Vercel project environment variables for production. The public RPC fallback requires no credentials. For Chromium checks, run `node scripts/capture-qa.mjs http://127.0.0.1:5173` with Playwright and Chromium installed. The script also accepts `WICKLATCH_PLAYWRIGHT_MODULE`, `WICKLATCH_CHROME_PATH` and `WICKLATCH_AXE_PATH` for existing local tools.
+Optional server secrets are listed in [.env.example](.env.example). Use `.env.local` for local development and Vercel project environment variables for production. The public RPC fallback requires no credentials. [Helius setup and verification](docs/expansion.md#provision-helius) For Chromium checks, run `node scripts/capture-qa.mjs http://127.0.0.1:5173` with Playwright and Chromium installed. The script also accepts `WICKLATCH_PLAYWRIGHT_MODULE`, `WICKLATCH_CHROME_PATH` and `WICKLATCH_AXE_PATH` for existing local tools.
 
 ## Built during the hackathon
 

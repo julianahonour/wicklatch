@@ -1,0 +1,179 @@
+{
+  "commitment": "finalized",
+  "capturedAt": "2026-12-06T12:59:49.000Z",
+  "primary": {
+    "provider": "Solana public RPC",
+    "slot": 478190522
+  },
+  "independent": {
+    "provider": "PublicNode",
+    "slot": 478190523
+  },
+  "venue": {
+    "authority": "2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot",
+    "slot": 478190032,
+    "traderPdaIndex": 0,
+    "snapshot": {
+      "subaccounts": [
+        {
+          "subaccountIndex": 0,
+          "positions": []
+        },
+        {
+          "subaccountIndex": 1,
+          "positions": [
+            {
+              "symbol": "BTC",
+              "basePositionLots": "433",
+              "positionSequenceNumber": "253",
+              "entryPriceUsd": "45820"
+            }
+          ],
+          "triggers": [
+            {
+              "symbol": "BTC",
+              "takeProfitTriggers": [],
+              "stopLossTriggers": [],
+              "conditionalTakeProfitTriggers": [],
+              "conditionalStopLossTriggers": [
+                {
+                  "conditionalStopLossId": "csl-1-1-lt",
+                  "trigger": {
+                    "triggerPriceTicks": "46342",
+                    "executionPriceTicks": "41707",
+                    "side": "ask",
+                    "kind": "ioc",
+                    "maxSizeLots": "0",
+                    "fillableSizeLots": "0",
+                    "filledSizeLots": "0",
+                    "usePercent": true,
+                    "percent": 100
+                  },
+                  "status": "active"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subaccountIndex": 2,
+          "positions": [
+            {
+              "symbol": "SOL",
+              "basePositionLots": "1260",
+              "positionSequenceNumber": "15",
+              "entryPriceUsd": "60.71"
+            }
+          ],
+          "triggers": [
+            {
+              "symbol": "SOL",
+              "takeProfitTriggers": [],
+              "stopLossTriggers": [],
+              "conditionalTakeProfitTriggers": [],
+              "conditionalStopLossTriggers": [
+                {
+                  "conditionalStopLossId": "csl-0-1-lt",
+                  "trigger": {
+                    "triggerPriceTicks": "6117",
+                    "executionPriceTicks": "5505",
+                    "side": "ask",
+                    "kind": "ioc",
+                    "maxSizeLots": "0",
+                    "fillableSizeLots": "0",
+                    "filledSizeLots": "0",
+                    "usePercent": true,
+                    "percent": 100
+                  },
+                  "status": "active"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "accounts": [
+    {
+      "address": "8VTsGRofe3cNPBEEDEH63Xcy4fYkNHY69QY4J15D7UMM",
+      "owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "space": 320,
+      "base64": "KWFJaW7WcAkXAgAAAAAAAP6NgBwAAAAAb0xzCWh4w2R5fL1siZr/kwhaxZwwqcmlyX1DkYg+XxgTFSNzeAfS66Yd0x8nB9RdvFIvLCuTEo/r7iKv+LqDg688fAEAAAAAPgAAAAD9//8AAAAAAAAAAAEAAAAAAAAALwoZrhnNWAmrf8z94Ak04iAJCSORfSgAqnGqkAgirr4AAAAB8AZcTgKGAfMiQqJQZeJgtjKfOjuyweOX4NtYQI4/yswAAAAA/o2AHAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAIAAAAAAAAAAQAAAAAAAACxAQAAAAAAABTmvYn/////uDEBAAAAAAD9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "primarySha256": "bfd08b0ac8d60f3d3b59bc7f44d46756d523a615319cd743fa0fa945b5de6673",
+      "independentSha256": "bfd08b0ac8d60f3d3b59bc7f44d46756d523a615319cd743fa0fa945b5de6673"
+    },
+    {
+      "address": "EzhkqSZ5tiMBivFLHmhoWLUrrDy4Ahztai1KoWg1C3kF",
+      "owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "space": 1216,
+      "base64": "k3TlsfnIkjFvTHMJaHjDZHl8vWyJmv+TCFrFnDCpyaXJfUORiD5fGPAGXE4ChgHzIkKiUGXiYLYynzo7ssHjl+DbWECOP8rMOAAAAAAAAACbjoAcAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJuOgBwAAAAAAQAAAAFkAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAGtQAAAAAAAOuiAAAAAAAA/QEyMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "primarySha256": "acdcca92f023a5eb9f71f520ed184156a3a021bfabbaf3d897852670569b8510",
+      "independentSha256": "acdcca92f023a5eb9f71f520ed184156a3a021bfabbaf3d897852670569b8510"
+    },
+    {
+      "address": "C9yHh2Ja3bNZeHBJqM1HEcZL5xWXXcCVoRKZzhsag59S",
+      "owner": null,
+      "space": null,
+      "base64": null,
+      "primarySha256": null,
+      "independentSha256": null
+    },
+    {
+      "address": "EVJ4FmpkKG22itoxJ3p95qkAw9tdyirpmBqvLP6TQLxm",
+      "owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "space": 280,
+      "base64": "KWFJaW7WcAkoAAAAAAAAAECQgBwAAAAAyGd6ZUoQZc5q0nbOW+vgvMi4eLQG1SphxIZT2xZyXaYTFSNzeAfS66Yd0x8nB9RdvFIvLCuTEo/r7iKv+LqDg1jaigEAAAAAPgAAAAAP//8AAAAAAAAAAAEAAAAAAAAALwoZrhnNWAmrf8z94Ak04iAJCSORfSgAqnGqkAgirr4AAAAC8AZcTgKGAfMiQqJQZeJgtjKfOjuyweOX4NtYQI4/yswAAAAAQJCAHAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAADsBAAAAAAAAGTbZtL/////78oAAAAAAAAPAAAAAAAAAA==",
+      "primarySha256": "2bc931bb3addc079ccce77e9b16caa8a68866b5d2b75102add2aa20d44bff9c1",
+      "independentSha256": "2bc931bb3addc079ccce77e9b16caa8a68866b5d2b75102add2aa20d44bff9c1"
+    },
+    {
+      "address": "77Fryw4vpjrakXktKjA6AxUcmC1MpXRiL7SEWrc4XHuA",
+      "owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "space": 1216,
+      "base64": "k3TlsfnIkjHIZ3plShBlzmrSds5b6+C8yLh4tAbVKmHEhlPbFnJdpvAGXE4ChgHzIkKiUGXiYLYynzo7ssHjl+DbWECOP8rMAwAAAAAAAACPkIAcAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI+QgBwAAAAAAAAAAAFkAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAADlFwAAAAAAAIEVAAAAAAAADwEyMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "primarySha256": "a669fd433f2f51000159b6a6f891eb9630a7c38831935452fb05d4e0f76fd482",
+      "independentSha256": "a669fd433f2f51000159b6a6f891eb9630a7c38831935452fb05d4e0f76fd482"
+    },
+    {
+      "address": "G5gHzy73ZWS351oHgrHPCgmJ8qcgMVztrZ2hRf1L8Upg",
+      "owner": null,
+      "space": null,
+      "base64": null,
+      "primarySha256": null,
+      "independentSha256": null
+    }
+  ],
+  "placement": {
+    "signature": "5SSdqWRKrReVQvWD9UFKpJtC6BtWiwYW1tTNCjpfC3srmjZzgsjKhQmQS8BjhB3HbYepWbPNrEmt7xknv21LxbWn",
+    "slot": 478187663,
+    "blockTime": 1796561377,
+    "error": null,
+    "accounts": [
+      "H9xURRqqPLc7QNaRZPC4onpKbUdpXexEPcxkCQxFsYr7",
+      "2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot",
+      "77Fryw4vpjrakXktKjA6AxUcmC1MpXRiL7SEWrc4XHuA",
+      "EVJ4FmpkKG22itoxJ3p95qkAw9tdyirpmBqvLP6TQLxm",
+      "ComputeBudget111111111111111111111111111111",
+      "F1ightu9cujFYo34k9CabifLrJT8qzfDVM2Q7BqhJn2W",
+      "2nHGAaEw3D5dd4hVueaUNoygkQFmoeKqRQWnSPqSMFUC",
+      "2U32rSzzrQS3eVmGHsnbw5kcqKF3wQXpHGd3hMq5YJok",
+      "6zJ39Az2BPN8PB4pua344bBnMHR4vfdYto6HYsS2CA9t",
+      "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
+      "EVhkquLbfm5rDRXtZu9FoyDSXX5mYq2EYU6yD8zfKEqM",
+      "HCrPXLByGqRh2szQi3gj7oRdRVBNi1gccAyn4CQCT3HK",
+      "11111111111111111111111111111111",
+      "2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ",
+      "8nccjm9jfLCCLvwEsuWy9N6Afanv32FkCBSvryuZeQc5",
+      "ALsag6ZEbdv1i7jKjWfB1qVRVCVS9QqXT6phjCSLuw1Z",
+      "CjLuk1hCn5m8FW9Q2EFXweZzeMVTKNydtg727dGUSDyd",
+      "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "GdxfTLSsdSY37G6fZoYtdGDSfgFnbT2EmRpuePZxWShS"
+    ],
+    "logs": [
+      "Program log: Phoenix Flight: Proxy",
+      "Program log: Phoenix Eternal: Place Position Conditional Order",
+      "Program log: Phoenix Eternal: PlacePositionConditionalOrder"
+    ]
+  }
+}

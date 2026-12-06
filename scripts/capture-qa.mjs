@@ -26,7 +26,10 @@ try {
   await page.getByRole('button', { name: 'Open verified case' }).click();
   await page.getByRole('button', { name: 'What if?' }).click();
   assert.equal(await page.evaluate(() => document.activeElement?.id), 'scenario-title');
-  await page.getByLabel('Hypothetical position size (USD)').fill('500');
+  await page.getByRole('button', { name: '$500 position, $250 stop', exact: true }).click();
+  assert.match(await page.locator('.what-if').innerText(), /Hypothetical coverage\s*50%/);
+  assert.match(await page.locator('.what-if').innerText(), /Remaining notional\s*\$250\.00/);
+  await page.getByRole('button', { name: '$500 position, keep stop', exact: true }).click();
   assert.match(await page.locator('.what-if').innerText(), /59\.5%/);
   await page.screenshot({ path: `${out}/desktop-scenario.png`, fullPage: true });
   await page.getByRole('button', { name: 'Close what-if' }).click();
@@ -45,7 +48,7 @@ try {
   await publicPage.getByRole('heading', { name: 'Verify this calculation' }).waitFor();
   await publicPage.close();
   await page.getByRole('button', { name: 'Evidence', exact: true }).click();
-  await page.getByLabel('Recorded case').selectOption({ label: 'Entire-position stop' });
+  await page.getByLabel('Recorded case').selectOption({ label: 'Jupiter · Entire-position stop' });
   assert.match(await page.locator('.position').innerText(), /100%/);
   await page.getByRole('button', { name: 'Open verified case' }).click();
   await page.getByRole('button', { name: 'Save wallet' }).click();
@@ -59,7 +62,8 @@ try {
   await page.getByLabel('Public Solana address').fill(wallet);
   await page.getByRole('button', { name: 'Inspect wallet' }).click();
   await page.locator('.status').filter({ hasText: 'Live wallet' }).waitFor({ timeout: 25_000 });
-  assert.match(await page.locator('.position').innerText(), /Last checked/);
+  assert.match(await page.locator('.inspection-meta').innerText(), /Finalized slot/);
+  const livePosition = await page.locator('.position').count() > 0;
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
   await page.getByRole('button', { name: 'Refresh', exact: true }).waitFor({ state: 'visible' });
   await page.waitForFunction(() => !document.querySelector('button.primary')?.hasAttribute('disabled'));
@@ -71,7 +75,7 @@ try {
   }));
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
   await page.getByText('Stale snapshot', { exact: true }).waitFor();
-  assert.match(await page.locator('.position').innerText(), /Unknown/);
+  if (livePosition) assert.match(await page.locator('.position').innerText(), /Unknown/);
   await page.unroute('**/api/inspect');
   await page.evaluate(() => localStorage.removeItem('wicklatch.watchlist.v1'));
   await page.reload({ waitUntil: 'networkidle' });
@@ -79,7 +83,7 @@ try {
   for (const viewport of [{ width: 1440, height: 960 }, { width: 820, height: 1024 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await page.screenshot({ path: `${out}/recorded-${viewport.width}.png`, fullPage: true });
+    await page.screenshot({ path: `${out}/recorded-${viewport.width}.png` });
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await page.locator('.coverage-fill').evaluate(element => getComputedStyle(element).transitionDuration), '0s');
@@ -91,6 +95,43 @@ try {
     assert.deepEqual(violations, []);
     console.log('axe: zero violations on the recorded mobile view.');
   }
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  const mobile = await phone.newPage();
+  await mobile.goto(origin, { waitUntil: 'domcontentloaded' });
+  await mobile.getByRole('button', { name: 'What if?' }).tap();
+  await mobile.getByRole('button', { name: '$500 position, $250 stop', exact: true }).tap();
+  assert.match(await mobile.locator('.what-if').innerText(), /Hypothetical coverage\s*50%/);
+  assert.match(await mobile.locator('.what-if').innerText(), /Remaining notional\s*\$250\.00/);
+  await mobile.locator('.what-if').screenshot({ path: `${out}/mobile-scenario.png` });
+  await mobile.getByLabel('Hypothetical position size (USD)').fill('200');
+  assert.match(await mobile.locator('.what-if').innerText(), /larger than the position/);
+  await mobile.getByRole('button', { name: 'Reset to starting values' }).tap();
+  assert.match(await mobile.locator('.what-if').innerText(), /93\.31%/);
+  await mobile.getByRole('button', { name: 'Close what-if' }).tap();
+  await mobile.getByLabel('Venue', { exact: true }).selectOption('Phoenix');
+  await mobile.getByRole('button', { name: 'Open verified case' }).tap();
+  assert.match(await mobile.locator('.position').innerText(), /Phoenix Perps/);
+  assert.match(await mobile.locator('.position').innerText(), /100%/);
+  await mobile.getByLabel('Open position').selectOption({ label: 'SOL long, $764.95, 100%' });
+  await mobile.getByRole('link', { name: 'Transaction', exact: true }).waitFor();
+  await mobile.getByRole('img', { name: /SOL candlestick chart/ }).waitFor({ timeout: 20_000 });
+  await mobile.getByRole('button', { name: '1h', exact: true }).tap();
+  const candle = mobile.getByRole('slider', { name: 'Inspect candle' });
+  await candle.waitFor({ timeout: 20_000 });
+  const last = await candle.inputValue();
+  await candle.press('ArrowLeft');
+  assert.notEqual(await candle.inputValue(), last);
+  await mobile.getByRole('heading', { name: 'SOL recent fills' }).waitFor();
+  await mobile.locator('.fill-scroll tbody a').first().waitFor({ timeout: 20_000 });
+  const beforeFills = await mobile.locator('.fill-scroll tbody a').first().getAttribute('href');
+  assert.match(beforeFills, /^https:\/\/explorer\.solana\.com\/tx\//);
+  await mobile.locator('.market-context').screenshot({ path: `${out}/mobile-market.png` });
+  await mobile.getByRole('link', { name: 'Share feedback on GitHub' }).waitFor();
+  await phone.close();
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto(origin + '/#case=2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('img', { name: /BTC candlestick chart/ }).waitFor({ timeout: 20_000 });
+  await page.locator('.market-context').screenshot({ path: `${out}/desktop-market.png` });
   assert.deepEqual(errors, []);
   console.log('Browser checks passed: recorded, scenario, evidence, full stop, watchlist, invalid address, live lookup, refresh, three viewports.');
 } finally {

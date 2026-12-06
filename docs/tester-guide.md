@@ -1,18 +1,17 @@
 # Try WickLatch in three minutes
 
-Open [WickLatch](https://wicklatch-rouge.vercel.app/) in your browser. You can complete every step without signing in, connecting a wallet, or funding an account.
+Open [WickLatch](https://wicklatch-rouge.vercel.app/) in a desktop or phone browser. The inspection requires no wallet connection, funds, installation or signature.
 
-1. **Read the recorded case.** Click **Open verified case**. In your own words, what would the $297.49 stop be set to close, and how much of the $318.81 displayed notional would remain? Which exit order is excluded?
-2. **Try a hypothetical change.** Click **What if?** and change the position size to **500** while leaving the stop at **297.49**. What changed? Close the panel to return to the recorded values.
-3. **Inspect the evidence.** Open **Evidence**, expand **Decoded inputs and replay** and open the stop account link. Then open the position-increase transaction in the coverage timeline. The snapshot is dated and the explorer can show a newer account state.
-4. **Try a live lookup.** Paste a public address you're comfortable using and click **Inspect wallet**. A position-free address is suitable for checking the empty state. You can use the [public recorded address](https://explorer.solana.com/address/3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) for a separate live lookup. Its current configuration can differ from the example.
+1. Click **Open verified case** with Jupiter selected. The recorded SOL long shows **93.31%** configured coverage, a **$297.49** stop and **$21.32** remaining. Expand an exit order to find its trigger and account. The take-profit is excluded from stop coverage.
+2. Click **What if?**, then **$500 position, $250 stop**. Expect **50%** and **$250** remaining in the hypothetical ruler. Choose **$500 position, keep stop** for **59.5%** and **$202.51** remaining. Edit only the position to **250** to see why oversized coverage stays unknown. **Reset to starting values** restores the inputs.
+3. Open **Evidence**, expand **Decoded inputs and replay**, then open a stop account or the increase transaction in the timeline. The historical snapshot and current explorer account can differ. [Direct Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ)
+4. Paste a public wallet and click **Inspect wallet**. For a sample address, use `3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ`. A finalized slot and time identify this lookup. A wallet can have changed or closed. **Save wallet**, reload, open **Watchlist**, then **Refresh and open** to try browser-local monitoring.
+5. Select **Phoenix** and click **Open verified case**. Use **Open position** to switch between BTC and SOL. Both recorded stops cover 100%. Scroll to the **Phoenix price history**, switch ranges and use **Inspect candle** by drag or arrow key. This is labeled current market context. Open a recent fill timestamp for its public transaction. [Direct Phoenix case](https://wicklatch-rouge.vercel.app/#case=2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot)
+
+On a phone, use the same controls by touch. The inputs and results stack, fills scroll within their panel and the chart slider displays exact values below the chart.
 
 ## Share feedback
 
-Reply privately to the owner who invited you, or open a [public GitHub issue](https://github.com/julianahonour/wicklatch/issues/new) using the recorded case for reproduction. Share personal addresses only if you choose. A screenshot or steps are enough to report a bug.
+Use **Share feedback on GitHub** near the bottom of WickLatch, open a [public issue](https://github.com/julianahonour/wicklatch/issues/new), or reply privately to the owner who invited you. Do you trade perpetuals? Which venue do you use? How do you currently check stop-order coverage? Have you ever resized a position and subsequently checked your stop orders? Does WickLatch make this check easier? Would you use it again? What is confusing or missing?
 
-- How do you currently check how much of a position your stops are configured to close?
-- When are partial exits intentional for you? Which parts of WickLatch made that clear or confusing?
-- Would you use this after adding or reducing size? What would you need to check before trusting it?
-
-The owner will request permission before quoting your feedback, and can record the feedback without your name or wallet address. The repository currently has no participant feedback to report.
+Use the recorded case when reporting a reproducible issue. Share personal addresses only if you choose. The owner will request permission before quoting feedback. Recruited trader feedback has yet to be recorded.

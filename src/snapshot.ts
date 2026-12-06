@@ -8,7 +8,12 @@ export interface Inspection {
   markPriceUsd: string | null;
 }
 
+export type Exchange = 'Jupiter' | 'Phoenix';
+
 export interface WalletSnapshot {
+  exchange?: Exchange;
+  venueSlot?: number;
+  transactions?: { label: string; signature: string; slot: number; blockTime: number; position?: string }[];
   wallet: string;
   mode: 'live' | 'recorded';
   slot: number;

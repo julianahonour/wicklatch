@@ -4,12 +4,10 @@ import type { WalletSnapshot } from '../snapshot.ts';
 import { asExitOrder, decodeAccount, JLP_POOL, MARKETS, PROGRAM, validateAddress } from './decoder.ts';
 import type { DecodedAccount, RawAccount } from './decoder.ts';
 
-const PUBLIC_RPC = 'https://api.mainnet-beta.solana.com';
-const PUBLICNODE_RPC = 'https://solana-rpc.publicnode.com';
 const VENUE = 'https://perps-api.jup.ag/v2/positions';
 
-type Provider = { url: string; name: string };
-type AccountWire = { owner: string; executable: boolean; space?: number; data: [string, 'base64'] };
+import { heliusProvider, independentProvider, jsonResponse, publicRpc, readAccount, readKeys, rpc } from './read.ts';
+import type { AccountWire, Provider } from './read.ts';
 
 interface VenueOrder {
   positionRequestPubkey: string;
@@ -117,50 +115,6 @@ export function normalizeSnapshot(input: SnapshotInput): WalletSnapshot {
   };
 }
 
-async function jsonResponse(url: string, options?: RequestInit): Promise<unknown> {
-  const response = await fetch(url, { ...options, signal: AbortSignal.timeout(6_000), cache: 'no-store' });
-  if (!response.ok) throw new Error('Read provider unavailable');
-  const body = response.body;
-  if (!body) throw new Error('Read provider returned no body');
-  const reader = body.getReader();
-  const decoder = new TextDecoder();
-  let length = 0;
-  let json = '';
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    length += value.byteLength;
-    if (length > 1_250_000) {
-      await reader.cancel();
-      throw new Error('Read provider response exceeded the wallet limit');
-    }
-    json += decoder.decode(value, { stream: true });
-  }
-  return JSON.parse(json + decoder.decode());
-}
-
-interface SlotResult<T> {
-  context: { slot: number };
-  value: T;
-}
-
-async function rpc<T>(provider: Provider, method: string, params: unknown[]): Promise<SlotResult<T>> {
-  const payload = await jsonResponse(provider.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
-  }) as { result?: SlotResult<T> };
-  if (!payload.result || !Number.isSafeInteger(payload.result.context?.slot)) throw new Error('Solana RPC unavailable');
-  return payload.result;
-}
-
-function readAccount(address: string, wire: AccountWire): RawAccount {
-  if (wire.executable || wire.data?.[1] !== 'base64' || typeof wire.data[0] !== 'string') {
-    throw new Error('Unsupported Solana account response');
-  }
-  return { address, owner: wire.owner, space: wire.space, base64: wire.data[0] };
-}
-
 async function readVenue(wallet: string) {
   const result = await jsonResponse(`${VENUE}?walletAddress=${wallet}`) as { dataList?: VenuePosition[]; count?: number };
   if (!Array.isArray(result.dataList) || result.dataList.length > 100 ||
@@ -180,20 +134,9 @@ async function scanWallet(wallet: string, provider: Provider) {
   return { slot: context.slot, accounts: value.map(row => readAccount(row.pubkey, row.account)) };
 }
 
-async function readKeys(provider: Provider, keys: string[], minContextSlot?: number) {
-  const { context, value } = await rpc<(AccountWire | null)[]>(provider, 'getMultipleAccounts', [
-    keys, { encoding: 'base64', commitment: 'finalized', minContextSlot },
-  ]);
-  if (!Array.isArray(value) || value.length !== keys.length) throw new Error('Incomplete keyed read');
-  return { slot: context.slot, accounts: value.map((entry, index) => entry ? readAccount(keys[index], entry) : null) };
-}
-
 export async function inspectWallet(input: string): Promise<WalletSnapshot> {
   const wallet = validateAddress(input);
-  const heliusUrl = process.env.HELIUS_RPC_URL?.trim() ||
-    (process.env.HELIUS_API_KEY ? `https://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(process.env.HELIUS_API_KEY)}` : '');
-  const publicRpc = { url: PUBLIC_RPC, name: 'Solana public RPC' };
-  let primary = heliusUrl ? { url: heliusUrl, name: 'Helius' } : publicRpc;
+  let primary = heliusProvider() ?? publicRpc;
   const venuePromise = readVenue(wallet).catch(() => null);
   let scan = await scanWallet(wallet, primary).catch(() => null);
   if (!scan && primary !== publicRpc) {
@@ -211,9 +154,7 @@ export async function inspectWallet(input: string): Promise<WalletSnapshot> {
   }
 
   const keys = scan.accounts.map(account => account.address);
-  const secondary = process.env.ORBITFLARE_RPC_URL?.trim()
-    ? { url: process.env.ORBITFLARE_RPC_URL.trim(), name: 'OrbitFlare' }
-    : { url: PUBLICNODE_RPC, name: 'PublicNode' };
+  const secondary = independentProvider();
   const secondaryLimit = secondary.name === 'PublicNode' ? 10 : 100;
   const independent = keys.length > 0 && keys.length <= secondaryLimit && secondary.url !== primary.url
     ? await readKeys(secondary, keys, scan.slot).catch(() => null)

@@ -7,12 +7,13 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "test": "node test/coverage.test.ts && node test/api.test.ts",
+    "test": "node test/coverage.test.ts && node test/api.test.ts && node test/expansion.test.ts",
     "typecheck": "tsc --noEmit",
     "verify:evidence": "node scripts/verify-evidence.ts",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "verify:helius": "node --env-file-if-exists=.env.local scripts/verify-helius.ts"
   },
   "dependencies": {
     "@solana/addresses": "8.6.0",

@@ -10,6 +10,9 @@ interface Linkage {
 
 export interface Position extends Linkage {
   address: string;
+  id?: string;
+  entryPriceUsd?: string;
+  phoenix?: { lots: string; decimals: number; subaccount: number };
   collateralCustody: string;
   asset: Asset;
   sizeUsd: string;
@@ -19,6 +22,12 @@ export interface Position extends Linkage {
 
 export interface ExitOrder extends Linkage {
   address: string;
+  reference?: string;
+  executionPriceUsd?: string;
+  configuredLots?: string;
+  phoenixSizing?: 'entire' | 'fixed' | 'percentage' | 'linked';
+  triggerVerified?: boolean;
+  placedSlot?: number;
   position: string;
   role: 'stop-loss' | 'take-profit';
   direction: 'above' | 'below';
@@ -75,7 +84,7 @@ export function evaluateCoverage(position: Position, orders: readonly ExitOrder[
   )) return unknown('order');
 
   const stops = related.filter(order => order.role === 'stop-loss');
-  const unique = new Set(stops.map(stop => stop.address));
+  const unique = new Set(stops.map(stop => stop.reference ?? stop.address));
   if (unique.size !== stops.length) return unknown('order');
   const fixedTotal = stops.reduce((sum, stop) => stop.entirePosition ? sum : sum + BigInt(stop.configuredUsd), 0n);
   const excess = fixedTotal > size ? (fixedTotal - size).toString() : null;

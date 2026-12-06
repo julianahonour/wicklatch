@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { inspectWallet } from '../src/server/snapshot.ts';
+import { inspectPhoenix } from '../src/server/phoenix.ts';
 import { validateAddress } from '../src/server/decoder.ts';
 import type { WalletSnapshot } from '../src/snapshot.ts';
 
@@ -49,7 +50,9 @@ async function walletFrom(request: Request) {
   if (typeof body === 'string') body = JSON.parse(body);
   const wallet = (body as { wallet?: unknown } | null)?.wallet;
   if (typeof wallet !== 'string' || wallet.length > 64) throw new Error('Invalid wallet');
-  return validateAddress(wallet);
+  const venue = (body as { venue?: unknown }).venue ?? 'Jupiter';
+  if (venue !== 'Jupiter' && venue !== 'Phoenix') throw new Error('Unknown venue');
+  return { wallet: validateAddress(wallet), venue };
 }
 
 export default async function handler(request: Request, response: ServerResponse) {
@@ -63,19 +66,21 @@ export default async function handler(request: Request, response: ServerResponse
     send(response, 400, { error: 'Enter a valid public Solana address.' });
     return;
   }
-  let wallet: string;
+  let input: Awaited<ReturnType<typeof walletFrom>>;
   try {
-    wallet = await walletFrom(request);
+    input = await walletFrom(request);
   } catch {
     send(response, 400, { error: 'Enter a valid public Solana address.' });
     return;
   }
-  if (!allowRequest(request) || (!inFlight.has(wallet) && inFlight.size >= 8)) {
+  const key = input.venue + ':' + input.wallet;
+  if (!allowRequest(request) || (!inFlight.has(key) && inFlight.size >= 8)) {
     send(response, 429, { error: 'The read limit was reached. Try again in about a minute.' });
     return;
   }
-  const lookup = inFlight.get(wallet) ?? inspectWallet(wallet).finally(() => inFlight.delete(wallet));
-  inFlight.set(wallet, lookup);
+  const lookup = inFlight.get(key) ?? (input.venue === 'Phoenix' ? inspectPhoenix(input.wallet) : inspectWallet(input.wallet))
+    .finally(() => inFlight.delete(key));
+  inFlight.set(key, lookup);
   try {
     send(response, 200, await lookup);
   } catch {
