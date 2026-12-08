@@ -98,4 +98,4 @@ A configured stop can fail to execute. Coverage describes configured notional, a
 
 ## What was built during the hackathon
 
-The public repository records the Jupiter and Phoenix adapters, integer coverage evaluator, recorded mainnet cases, wallet inspection, scenarios, watchlist, Helius and PublicNode verification, and the redesigned terminal with its evidence gallery. [Release verification](docs/phase-5.md) · [Submission draft](docs/submission-draft.md)
+The public repository records the Jupiter and Phoenix adapters, integer coverage evaluator, recorded mainnet cases, wallet inspection, scenarios, watchlist, Helius and PublicNode verification, and the redesigned terminal with its evidence gallery. [Release verification](docs/PREVIEW_VERIFICATION.md) · [Submission draft](docs/submission-draft.md)

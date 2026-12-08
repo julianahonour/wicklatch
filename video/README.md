@@ -13,6 +13,7 @@ Run the product from the project root. With capture and narration assets present
 WICKLATCH_CAPTURE_ORIGIN=http://127.0.0.1:4188 node capture.mjs
 node voice.mjs
 node captions.mjs
+node render-capture.mjs
 npm run studio
 npm run render
 ```

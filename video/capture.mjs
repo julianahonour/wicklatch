@@ -30,10 +30,11 @@ const clips = [
       await wait(p,2850);
     }
   }},
-  {id:'scenario',seconds:14,hash:'#terminal', action:async p=>{
+  {id:'scenario',seconds:14,hash:'#terminal', prepare:async p=>{
     await click(p,'What if?');
-    await scroll(p,'.what-if','center');
-    await wait(p,1800);
+    await p.locator('.what-if').evaluate(el => el.scrollIntoView({behavior:'instant',block:'center'}));
+  }, action:async p=>{
+    await wait(p,1000);
     await click(p,'$500 position, $250 stop');
     await wait(p,2200);
     await p.getByLabel('Hypothetical fixed stop (USD)').fill('297.49');
@@ -42,10 +43,12 @@ const clips = [
     await wait(p,600);
     assert.match(await p.locator('.what-if').innerText(),/50%/);
   }},
-  {id:'evidence',seconds:11,hash:'#case='+wallet, action:async p=>{
+  {id:'evidence',seconds:11,hash:'#case='+wallet, prepare:async p=>{
     await p.getByRole('heading',{name:'Verify this calculation'}).waitFor();
     await p.getByText('Source transactions',{exact:true}).click();
-    await wait(p,1400);
+    await p.locator('#evidence').evaluate(el => el.scrollIntoView({behavior:'instant',block:'center'}));
+  }, action:async p=>{
+    await wait(p,1700);
     await p.getByText('Decoded inputs and replay',{exact:true}).click();
     await scroll(p,'#evidence','center');
     assert.match(await p.locator('#evidence pre').innerText(),/297490000/);

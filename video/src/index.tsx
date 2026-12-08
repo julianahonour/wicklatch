@@ -13,6 +13,10 @@ function Footage({ id, trimMs, seconds }: typeof cuts[number]) {
   return <AbsoluteFill style={{ overflow: 'hidden' }}>
     <OffthreadVideo src={staticFile('captures/' + id + '.webm')} trimBefore={frame(trimMs)} muted
       style={{ width: '100%', height: '100%', objectFit:'cover', transform: 'scale(' + scale + ')' }} />
+    {id === 'closing' && <div style={{position:'absolute',right:96,bottom:64,padding:'18px 26px',
+      background:'#151817',border:'1px solid #627367',color:'#d1ee9d',fontFamily:'monospace',fontSize:28}}>
+      wicklatch-rouge.vercel.app
+    </div>}
   </AbsoluteFill>;
 }
 
