@@ -26,4 +26,4 @@ WickLatch uses Jupiter and Phoenix market and position data. Phoenix coverage st
 
 [Production](https://wicklatch-rouge.vercel.app/) · [Verified Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Repository](https://github.com/julianahonour/wicklatch) · [Browser testing guide](tester-guide.md)
 
-[Protected review demo](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#demo) · [Evidence gallery](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#verification) · [Release verification](PREVIEW_VERIFICATION.md)
+[Protected review demo](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#demo) · [Evidence gallery](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#verification) · [Release verification](PREVIEW_VERIFICATION.md)

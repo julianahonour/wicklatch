@@ -1,6 +1,6 @@
 # Premium preview verification
 
-The release branch preserves the public production checkpoint at commit `9c4c7b12a2a761ceb66afd565d10c678bdb2d433`. The redesign rollback point is `2e28bd2b4b8ce5baa74864d8cea5813e217273b5`. The new experience is deployed for authenticated preview review. [Protected preview](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/) · [Current production](https://wicklatch-rouge.vercel.app/)
+The release branch preserves the public production checkpoint at commit `9c4c7b12a2a761ceb66afd565d10c678bdb2d433`. The redesign rollback point is `2e28bd2b4b8ce5baa74864d8cea5813e217273b5`. The new experience is deployed for authenticated preview review at application commit `a9f5d878a310a002a9c8fd2f903f4d558c9e9155`. [Protected preview](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/) · [Current production](https://wicklatch-rouge.vercel.app/)
 
 ## Browser acceptance
 
@@ -8,7 +8,7 @@ Chromium exercised the signed-out local preview at 1920, 1440, 1280, 768 and 390
 
 [Desktop preview](screenshots/premium/home-desktop.png) · [Mobile preview](screenshots/premium/home-mobile.png) · [Terminal](screenshots/premium/terminal-desktop.png) · [Mobile replay](screenshots/premium/replay-mobile.png) · [Prior desktop](screenshots/expansion/desktop.png) · [Prior mobile](screenshots/expansion/mobile.png)
 
-Hallmark and Impeccable informed layout and accessibility review. Browser renders were inspected directly in Playwright. Hallmark’s separate Puppeteer render tier was unavailable. The hero keeps the requested second action and the existing Instrument Sans face.
+Hallmark and Impeccable informed layout and accessibility review. Browser renders were inspected directly in Playwright. Hallmark’s final static check had zero failures. Its separate Puppeteer render tier was unavailable. The hero keeps the requested second action and the existing Instrument Sans face.
 
 ## Mainnet integration
 
@@ -29,6 +29,6 @@ All 14 automated checks passed. The recorded evidence replay and production buil
 
 ## Video review
 
-The review cut uses genuine Chromium footage and the approved single neural male voice. The first five seconds show the genuine Jupiter SOL position, $297.49 configured stop, 93.31% coverage and $21.32 remaining. The edit includes the resize, hypothetical inputs, account and transaction references, a live Helius-backed observation, and the Phoenix and watchlist flows. The MP4 has 1920 × 1080 H.264 video at 30 fps, AAC narration and a 104-second duration. WebVTT captions and a real screenshot poster are served alongside it. The editable Remotion project and the FFmpeg export path share the footage, cuts and narration. The final export used FFmpeg after the Remotion frame server returned `ERR_NETWORK_CHANGED`.
+The review cut uses genuine Chromium footage and the approved single neural male voice. The first five seconds show the genuine Jupiter SOL position, $297.49 configured stop, 93.31% coverage and $21.32 remaining. The edit includes the resize, hypothetical inputs, account and transaction references, a live Helius-backed observation, and the Phoenix and watchlist flows. The MP4 has 1920 × 1080 H.264 video at 30 fps, AAC narration and a 104-second duration. WebVTT captions and a real screenshot poster are served alongside it. The editable Remotion project and the FFmpeg export path share the footage, cuts and narration. The final export used FFmpeg after the Remotion frame server returned `ERR_NETWORK_CHANGED`. The verified media decoded cleanly, and the authenticated desktop player played and sought to 1:16 with 18 caption cues. The authenticated 390 px player played and sought successfully. Its hosted caption track did not load in the verification harness before timeout. The identical local 390 px player displayed all 18 cues. The hosted WebVTT matched the verified local file byte for byte and the preview returned HTTP byte ranges for seeking.
 
-[Watch the protected demo](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#demo) · [Motion walkthrough](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/demo/resize-motion.mp4) · [Caption track](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/demo/captions.vtt) · [Editable source](../video/README.md)
+[Desktop playback capture](screenshots/premium/player-desktop.png) · [Watch the protected demo](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#demo) · [Motion walkthrough](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/demo/resize-motion.mp4) · [Caption track](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/demo/captions.vtt) · [Editable source](../video/README.md)
