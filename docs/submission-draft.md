@@ -25,3 +25,5 @@ WickLatch uses Jupiter and Phoenix market and position data. Phoenix coverage st
 3. Inspect a public wallet and open **Evidence** to see the finalized slot and runtime data sources. Switch to Phoenix to view the separate recorded BTC and SOL cases.
 
 [Production](https://wicklatch-rouge.vercel.app/) · [Verified Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Repository](https://github.com/julianahonour/wicklatch) · [Browser testing guide](tester-guide.md)
+
+[Protected review demo](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#demo) · [Evidence gallery](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#verification) · [Release verification](PREVIEW_VERIFICATION.md)

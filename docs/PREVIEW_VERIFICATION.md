@@ -1,6 +1,6 @@
 # Premium preview verification
 
-The release branch preserves the public production checkpoint at commit `9c4c7b12a2a761ceb66afd565d10c678bdb2d433`. The redesign rollback point is `2e28bd2b4b8ce5baa74864d8cea5813e217273b5`. The new experience is deployed for authenticated preview review. [Current production](https://wicklatch-rouge.vercel.app/)
+The release branch preserves the public production checkpoint at commit `9c4c7b12a2a761ceb66afd565d10c678bdb2d433`. The redesign rollback point is `2e28bd2b4b8ce5baa74864d8cea5813e217273b5`. The new experience is deployed for authenticated preview review. [Protected preview](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/) · [Current production](https://wicklatch-rouge.vercel.app/)
 
 ## Browser acceptance
 
@@ -26,3 +26,9 @@ npm run build
 ```
 
 All 14 automated checks passed. The recorded evidence replay and production build passed. Use `node scripts/verify-premium.mjs` with installed Chromium and Playwright for the responsive and motion checks. [User testing methodology](USER_TESTING.md) · [Hackathon checklist](checklist.md)
+
+## Video review
+
+The review cut uses genuine Chromium footage and the approved single neural male voice. The first five seconds show the genuine Jupiter SOL position, $297.49 configured stop, 93.31% coverage and $21.32 remaining. The edit includes the resize, hypothetical inputs, account and transaction references, a live Helius-backed observation, and the Phoenix and watchlist flows. The MP4 has 1920 × 1080 H.264 video at 30 fps, AAC narration and a 104-second duration. WebVTT captions and a real screenshot poster are served alongside it. The editable Remotion project and the FFmpeg export path share the footage, cuts and narration. The final export used FFmpeg after the Remotion frame server returned `ERR_NETWORK_CHANGED`.
+
+[Watch the protected demo](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#demo) · [Motion walkthrough](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/demo/resize-motion.mp4) · [Caption track](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/demo/captions.vtt) · [Editable source](../video/README.md)

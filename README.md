@@ -8,6 +8,10 @@ Built for the [Solana Perps and Prediction Markets Hackathon](https://hackathons
 
 [Live application](https://wicklatch-rouge.vercel.app/) · [Try the recorded Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Technical evidence](docs/expansion.md) · [How to use](docs/tester-guide.md)
 
+[Redesign preview](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/) · [Watch demo in preview](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#demo) · [Evidence gallery](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#verification) · [Interactive guide](https://wicklatch-dl6scjqff-julianahonour20-8470s-projects.vercel.app/#how-to-use)
+
+The redesign preview requires Vercel sign-in.
+
 ![Redesigned WickLatch showing the recorded Jupiter SOL position and stop coverage](docs/screenshots/premium/home-desktop.png)
 
 ## The problem
