@@ -14,7 +14,7 @@ The official event lists December 8, 2026 as the deadline and one submission per
 | End-to-end workflow and product accessibility | Met | Recorded case, public inspection, scenarios, watchlist, market context, evidence and venue continuation. See the release verification for browser results. |
 | Professional interface, evidence gallery and motion | Met | Responsive ruler, scroll replay, reduced-motion mode, interactive guide and inspectable sources. [Design](../DESIGN.md) |
 | Public repository, README and reproducible verification | Met | The repository contains reproducible commands, tests, capture inputs, commit history and scope. [README](../README.md) |
-| Demo public availability | Partially met | See the production release verification for public playback and caption results. [Public demo](https://wicklatch-rouge.vercel.app/#demo) |
+| Demo public availability | Met | Signed-out desktop and phone playback, seeking to 1:16 and active captions passed. [Production verification](PRODUCTION_RELEASE.md) · [Public demo](https://wicklatch-rouge.vercel.app/#demo) |
 | Limits and event-period contributions | Met | Scope and gaps are recorded in the README. Git history establishes implementation dates. |
 | PREDICT sponsor bounty | Not applicable | WickLatch does not use the PREDICT pm-AMM. No sponsor prize qualification is claimed. |
 | Second-entry eligibility | Unmet | Organizer confirmation is pending. |

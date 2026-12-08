@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-08",
+  "origin": "https://wicklatch-rouge.vercel.app",
+  "applicationCommit": "f7860ac1efc6450456204d388e15191e64d9ffc5",
+  "signedOutWorkflows": [
+    {
+      "width": 1440,
+      "passed": true,
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "media": {
+        "duration": 104,
+        "seek": 76,
+        "paused": true,
+        "playInline": true,
+        "controls": true,
+        "autoplay": false,
+        "width": 1920,
+        "height": 1080,
+        "captions": 18,
+        "currentCaption": 1
+      }
+    },
+    {
+      "width": 390,
+      "passed": true,
+      "pageErrors": [],
+      "horizontalOverflow": false,
+      "media": {
+        "duration": 104,
+        "seek": 76,
+        "paused": true,
+        "playInline": true,
+        "controls": true,
+        "autoplay": false,
+        "width": 1920,
+        "height": 1080,
+        "captions": 18,
+        "currentCaption": 1
+      }
+    }
+  ],
+  "responsiveMotion": [
+    {
+      "width": 1920,
+      "first": 0.91941,
+      "frames": [
+        0.762947,
+        0.303913,
+        0.156665,
+        0.0983268,
+        0.0859656
+      ],
+      "reducedMotion": true,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "first": 0.91941,
+      "frames": [
+        0.6291,
+        0.259982,
+        0.113348,
+        0.0882557,
+        0.0859656
+      ],
+      "reducedMotion": true,
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "first": 0.91941,
+      "frames": [
+        0.91941,
+        0.430752,
+        0.196986,
+        0.107182,
+        0.0859656
+      ],
+      "reducedMotion": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "first": 0.91941,
+      "frames": [
+        0.91941,
+        0.430358,
+        0.174581,
+        0.102248,
+        0.0859656
+      ],
+      "reducedMotion": true,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "first": 0.91941,
+      "frames": [
+        0.763156,
+        0.359845,
+        0.196905,
+        0.102283,
+        0.0859656
+      ],
+      "reducedMotion": true,
+      "passed": true
+    }
+  ],
+  "automated": {
+    "testsPassed": 14,
+    "typecheck": "passed",
+    "recordedEvidenceReplay": "passed",
+    "build": "passed in prior release verification; not repeated for documentation changes"
+  },
+  "qaNotes": [
+    "Updated stale interactive walkthrough link selector to How to use.",
+    "Network change interrupted responsive run after 1280px; 768px and 390px passed on focused resumption.",
+    "Legacy temporary section-heading capture timed out; maintained production verification script passed and generated all six primary screenshots."
+  ]
+}

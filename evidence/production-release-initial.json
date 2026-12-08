@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-08T05:44:05.334Z",
+  "commit": "f7860ac1efc6450456204d388e15191e64d9ffc5",
+  "site": "https://wicklatch-rouge.vercel.app",
+  "repository": "https://github.com/julianahonour/wicklatch",
+  "sourceChecks": [
+    {
+      "venue": "Jupiter",
+      "wallet": "3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ",
+      "http": 200,
+      "mode": "live",
+      "commitment": "finalized",
+      "slot": 478878144,
+      "checkedAt": "2026-12-08T05:44:02.410Z",
+      "chain": "Helius",
+      "independentProvider": "PublicNode",
+      "independent": "matched",
+      "independentSlot": 478878145,
+      "positions": 1
+    },
+    {
+      "venue": "Phoenix",
+      "wallet": "BdHBxJjFrR8Ra6wQfp3P5VyinXm7u2EcJ1CRwtN38BBA",
+      "http": 200,
+      "mode": "live",
+      "commitment": "finalized",
+      "slot": 478878146,
+      "checkedAt": "2026-12-08T05:44:02.776Z",
+      "chain": "Helius",
+      "independentProvider": "PublicNode",
+      "independent": "unavailable",
+      "independentSlot": null,
+      "positions": 1
+    },
+    {
+      "venue": "Phoenix",
+      "wallet": "AwXpeNEGS8rCQdPe5ZY54dL3zjMh1E2tGFxeuPJobWnd",
+      "http": 200,
+      "mode": "live",
+      "commitment": "finalized",
+      "slot": 478878148,
+      "checkedAt": "2026-12-08T05:44:03.057Z",
+      "chain": "Helius",
+      "independentProvider": "PublicNode",
+      "independent": "unavailable",
+      "independentSlot": null,
+      "positions": 0
+    }
+  ],
+  "assets": [
+    {
+      "path": "/demo/wicklatch.mp4",
+      "mime": "video/mp4",
+      "http": 206
+    },
+    {
+      "path": "/demo/captions.vtt",
+      "mime": "text/vtt; charset=utf-8",
+      "http": 206
+    },
+    {
+      "path": "/demo/poster.webp",
+      "mime": "image/webp",
+      "http": 206
+    },
+    {
+      "path": "/demo/resize-motion.mp4",
+      "mime": "video/mp4",
+      "http": 206
+    },
+    {
+      "path": "/brand/icon.svg",
+      "mime": "image/svg+xml",
+      "http": 206
+    },
+    {
+      "path": "/brand/icon.png",
+      "mime": "image/png",
+      "http": 206
+    },
+    {
+      "path": "/brand/social.png",
+      "mime": "image/png",
+      "http": 206
+    }
+  ],
+  "publicAssetsCheckedForKey": 2,
+  "market": 200
+}

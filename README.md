@@ -10,7 +10,9 @@ Built for the [Solana Perps and Prediction Markets Hackathon](https://hackathons
 
 [How to use](https://wicklatch-rouge.vercel.app/#how-to-use) · [Evidence gallery](https://wicklatch-rouge.vercel.app/#verification) · [Technical verification](docs/expansion.md) · [Brand assets](public/brand)
 
-![Redesigned WickLatch showing the recorded Jupiter SOL position and stop coverage](docs/screenshots/premium/home-desktop.png)
+![WickLatch production desktop showing genuine recorded Jupiter stop coverage](docs/screenshots/production/home-1440.png)
+
+[Production mobile screenshot](docs/screenshots/production/home-390.png) · [Desktop terminal](docs/screenshots/production/terminal-1440.png) · [Mobile terminal](docs/screenshots/production/terminal-390.png) · [Public demo with active captions](docs/screenshots/production/player-1440.png)
 
 ## The problem
 
@@ -77,7 +79,7 @@ npm run build
 npm run verify:helius
 ```
 
-The suite contains 14 automated unit and API checks. The Helius command requires a configured server key. The [release readiness checklist](docs/checklist.md) and [verification evidence](docs/expansion.md) document the latest results.
+The suite contains 14 automated unit and API checks. The Helius command requires a configured server key. The [production verification report](docs/PRODUCTION_RELEASE.md), [release readiness checklist](docs/checklist.md) and [verification evidence](docs/expansion.md) document the results.
 
 ## User testing
 
@@ -96,8 +98,16 @@ Optional server-only provider configuration is documented in [.env.example](.env
 
 ## Current limitations
 
+WickLatch currently operates as a read-only perpetual futures intelligence platform. Traders can inspect supported real positions and stop configurations, but placing, modifying or executing orders remains the responsibility of the respective trading platforms.
+
 A configured stop can fail to execute. Coverage describes configured notional, and a partial stop may be intentional. Overlapping, oversized, stale and unresolved configurations stay unknown. Jupiter beta markets and unverified Phoenix order variants are outside the supported coverage scope. Independent account comparison can be unavailable. The watchlist is browser-local, and live history can miss events between observations. Historical price paths and liquidation estimates are unavailable.
+
+## Future development
+
+Future development may include direct trading integrations, authenticated position management and more advanced monitoring, subject to funding, security reviews and protocol capabilities.
+
+These are potential future capabilities, not features of the current release. The current product provides genuine Jupiter and Phoenix integrations, live finalized Solana account reads through Helius and independently inspectable mainnet evidence. What-if calculations are hypothetical.
 
 ## What was built during the hackathon
 
-The public repository records the Jupiter and Phoenix adapters, integer coverage evaluator, recorded mainnet cases, wallet inspection, scenarios, watchlist, Helius and PublicNode verification, and the redesigned terminal with its evidence gallery. [Release verification](docs/PREVIEW_VERIFICATION.md) · [Submission draft](docs/submission-draft.md)
+The public repository records the Jupiter and Phoenix adapters, integer coverage evaluator, recorded mainnet cases, wallet inspection, scenarios, watchlist, Helius and PublicNode verification, and the redesigned terminal with its evidence gallery. [Production verification](docs/PRODUCTION_RELEASE.md) · [Submission answers](docs/submission-draft.md)

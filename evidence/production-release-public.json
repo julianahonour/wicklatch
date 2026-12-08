@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-08T08:41:30.732Z",
+  "applicationCommit": "f7860ac1efc6450456204d388e15191e64d9ffc5",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/#demo",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/#verification",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/demo/captions.vtt",
+      "status": 200,
+      "mime": "text/vtt; charset=utf-8"
+    },
+    {
+      "path": "/demo/poster.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "path": "/brand/wordmark-dark.png",
+      "status": 200,
+      "mime": "image/png"
+    }
+  ],
+  "video": {
+    "status": 200,
+    "bytes": 11650992,
+    "sha256": "f5d5e022ca057529e9ee4b1dd7082cc2e917e09554a21906324b05c3a5a6a019",
+    "rangeStatus": 206
+  },
+  "deployment": {
+    "id": "dpl_9VDi2Z6678B5F9SKYHiaZFPY5NC2",
+    "url": "wicklatch-45sfex2na-julianahonour20-8470s-projects.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "aliases": [
+      "wicklatch-rouge.vercel.app",
+      "wicklatch-julianahonour20-8470s-projects.vercel.app"
+    ],
+    "gitCommit": null
+  }
+}

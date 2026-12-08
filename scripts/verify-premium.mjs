@@ -27,7 +27,7 @@ try {
     assert.match(await page.locator('.what-if').innerText(), /\$250.00/);
     await page.getByRole('link',{name:'Watch demo',exact:true}).click();
     await page.getByRole('heading',{name:'Watch the WickLatch walkthrough.'}).waitFor();
-    await page.getByRole('link',{name:'interactive walkthrough'}).click();
+    await page.getByRole('link',{name:'How to use',exact:true}).first().click();
     await page.getByRole('heading',{name:'How to use WickLatch'}).waitFor();
     await page.getByRole('button',{name:'Inspect Phoenix',exact:true}).click();
     await page.getByRole('heading',{name:'BTC',exact:true}).waitFor();
