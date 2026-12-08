@@ -1,6 +1,8 @@
 # Premium preview verification
 
-The release branch preserves the public production checkpoint at commit `9c4c7b12a2a761ceb66afd565d10c678bdb2d433`. The redesign rollback point is `2e28bd2b4b8ce5baa74864d8cea5813e217273b5`. The new experience is deployed for authenticated preview review at application commit `a9f5d878a310a002a9c8fd2f903f4d558c9e9155`. [Protected preview](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/) · [Current production](https://wicklatch-rouge.vercel.app/)
+The release branch preserves the public production checkpoint at commit `9c4c7b12a2a761ceb66afd565d10c678bdb2d433`. The redesign rollback point is `2e28bd2b4b8ce5baa74864d8cea5813e217273b5`. The private review build ran at application commit `a9f5d878a310a002a9c8fd2f903f4d558c9e9155`. [Protected preview](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/) · [Current production](https://wicklatch-rouge.vercel.app/)
+
+The production release supersedes this preview. [Production verification](PRODUCTION_RELEASE.md)
 
 ## Browser acceptance
 

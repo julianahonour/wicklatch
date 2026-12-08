@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:04.162
+Does your stop cover your entire position? WickLatch shows you exactly
+
+00:00:04.162 --> 00:00:04.900
+how much.
+
+00:00:05.500 --> 00:00:14.452
+This recorded Jupiter SOL long had $318.81 in notional. Its fixed stop
+
+00:00:14.452 --> 00:00:17.436
+covered 93.31%, leaving $21.32.
+
+00:00:17.800 --> 00:00:25.600
+Open the recorded case to see the $297.49 stop and its $52.30 trigger.
+
+00:00:25.600 --> 00:00:28.000
+The take-profit is separate.
+
+00:00:29.600 --> 00:00:37.314
+The position shrank to $38.68 and later increased to $318.81. The fixed
+
+00:00:37.314 --> 00:00:43.100
+stop stayed unchanged. The oversized state is marked unknown.
+
+00:00:44.000 --> 00:00:51.500
+For a hypothetical comparison, set a $500 position and a $250 stop.
+
+00:00:51.500 --> 00:00:56.500
+WickLatch shows 50% configured coverage and $250 remaining.
+
+00:00:58.500 --> 00:01:04.233
+Follow an account or transaction to Solana Explorer. You can verify the
+
+00:01:04.233 --> 00:01:07.100
+underlying quantities and the resize independently.
+
+00:01:09.500 --> 00:01:14.676
+Inspect a public wallet without connecting it. Helius reads finalized
+
+00:01:14.676 --> 00:01:18.300
+Solana accounts, with PublicNode comparison where available.
+
+00:01:21.500 --> 00:01:25.900
+Switch to Phoenix for recorded full-position stops. Save a public wallet
+
+00:01:25.900 --> 00:01:28.700
+locally and check it again after resizing.
+
+00:01:33.000 --> 00:01:37.118
+Built on Solana, powered by Helius, WickLatch makes your stop
+
+00:01:37.118 --> 00:01:40.000
+configuration visible before you rely on it.

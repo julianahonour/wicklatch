@@ -1,14 +1,20 @@
-# WickLatch submission draft
+# WickLatch submission answers
 
-Submission draft. RuleLock has already been entered, so eligibility for a WickLatch entry requires organizer clarification under the one-submission-per-team rule. [Official rules](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
+Eligibility for a second entry remains unresolved under the one-submission-per-team rule. RuleLock has already been entered. [Official rules](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
 
 ## Short description
 
 WickLatch shows perpetual traders how much of a Solana position their stop-loss orders are set to close, with position and order evidence they can replay after resizing. A public wallet address is enough.
 
-## Project description
+## Problem
+
+Perpetual traders who reduce or add to a position need to recheck existing exits. A fixed stop can remain at the same size even as the position changes.
+
+## Solution and project description
 
 When a trader changes position size, a fixed-size stop can stay the same. WickLatch puts the configured stop amount, percentage and remaining notional in one ruler. The live inspection is read-only. It supports Jupiter JLP and a verified subset of Phoenix position-scoped stops for SOL, BTC and ETH. Ambiguous configurations are marked unknown. A configured stop can fail to execute, and a partial exit may be intentional.
+
+## Verified achievements
 
 The recorded Jupiter SOL long grew from $38.684510 to $318.810810 while its fixed stop stayed at $297.49. The later finalized snapshot shows 93.31% configured coverage and $21.320810 remaining. The resize evidence describes the observed configuration and makes no claim about the trader’s intent. [Jupiter replay](phase-0.md)
 
@@ -18,6 +24,8 @@ The wallet lookup reads finalized Solana accounts, checks ownership and layout, 
 
 WickLatch uses Jupiter and Phoenix market and position data. Phoenix coverage stays unknown for unresolved fixed, linked, legacy or overlapping stops. No recruited trader feedback or bounty qualification is claimed.
 
+Recorded Phoenix BTC and SOL entire-position stops reconciled with venue state and finalized account bytes. The read-only terminal supports public address lookup, recorded replay, hypothetical scenarios, evidence links, and a browser-local watchlist. [Phoenix evidence](expansion.md#phoenix)
+
 ## Judge walkthrough
 
 1. Open the recorded Jupiter case and compare position size, fixed stop and remaining notional. Open the resize transaction from **Coverage timeline**.
@@ -26,4 +34,4 @@ WickLatch uses Jupiter and Phoenix market and position data. Phoenix coverage st
 
 [Production](https://wicklatch-rouge.vercel.app/) · [Verified Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Repository](https://github.com/julianahonour/wicklatch) · [Browser testing guide](tester-guide.md)
 
-[Protected review demo](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#demo) · [Evidence gallery](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#verification) · [Release verification](PREVIEW_VERIFICATION.md)
+[Public demo](https://wicklatch-rouge.vercel.app/#demo) · [Direct MP4](https://wicklatch-rouge.vercel.app/demo/wicklatch.mp4) · [Evidence gallery](https://wicklatch-rouge.vercel.app/#verification) · [Project logo](https://wicklatch-rouge.vercel.app/brand/icon.svg) · [Release verification](PRODUCTION_RELEASE.md)

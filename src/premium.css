@@ -101,7 +101,7 @@ html { scroll-behavior: smooth; }
 .verification-flow p { font-size: .91rem; color: var(--color-muted); margin-top: var(--space-2); }
 #architecture > a { display: inline-block; margin-top: var(--space-3); }
 .demo-player { display: block; width: 100%; max-width: 64rem; aspect-ratio: 16/9; border: 1px solid var(--color-border); background: var(--color-field); }
-.demo-note { padding: var(--space-4); border: 1px solid var(--color-border); }
+.demo-downloads { margin-top: var(--space-3); }
 .guide-steps { list-style: decimal-leading-zero; }
 .guide-steps li { margin-block: var(--space-2); padding-inline-start: var(--space-1); }
 .guide-steps button { background: transparent; min-height: 44px; padding-inline: var(--space-2); text-align: start; white-space: normal; font-size: .96rem; }

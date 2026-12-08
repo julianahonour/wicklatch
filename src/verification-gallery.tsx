@@ -3,7 +3,7 @@ import { explorer, money } from './format.ts';
 import type { Recorded } from './components.tsx';
 import type { WalletSnapshot } from './snapshot.ts';
 
-const repo = 'https://github.com/julianahonour/wicklatch/blob/premium-preview';
+const repo = 'https://github.com/julianahonour/wicklatch/blob/main';
 
 export function VerificationGallery({ recorded, phoenix }: { recorded: Recorded; phoenix: WalletSnapshot }) {
   const rail = useRef<HTMLDivElement>(null);
@@ -52,14 +52,14 @@ export function VerificationGallery({ recorded, phoenix }: { recorded: Recorded;
 }
 
 export function DemoPlayer() {
-  const video = import.meta.env.VITE_WICKLATCH_DEMO === '1';
   return <section className="showcase-section" id="demo" aria-labelledby="demo-title">
     <div className="showcase-heading"><h2 id="demo-title">Watch the WickLatch walkthrough.</h2>
       <p>Follow the recorded resize, try a hypothetical stop and replay the underlying Solana evidence.</p></div>
-    {video ? <video className="demo-player" controls playsInline preload="metadata" poster="/demo/poster.webp">
+    <video className="demo-player" controls playsInline preload="metadata" poster="/demo/poster.webp">
       <source src="/demo/wicklatch.mp4" type="video/mp4" />
       <track kind="captions" src="/demo/captions.vtt" srcLang="en" label="English" default />
       <a href="/demo/wicklatch.mp4">Download the walkthrough</a>
-    </video> : <p className="demo-note">Use the <a href="#how-to-use">interactive walkthrough</a> to follow the same steps in the terminal.</p>}
+    </video>
+    <p className="fine demo-downloads"><a href="/demo/wicklatch.mp4">Open MP4</a> · <a href="/demo/captions.vtt">English captions</a></p>
   </section>;
 }

@@ -6,11 +6,9 @@ WickLatch is a read-only perpetual futures stop-coverage intelligence terminal b
 
 Built for the [Solana Perps and Prediction Markets Hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets).
 
-[Live application](https://wicklatch-rouge.vercel.app/) · [Try the recorded Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Technical evidence](docs/expansion.md) · [How to use](docs/tester-guide.md)
+[Live application](https://wicklatch-rouge.vercel.app/) · [Watch demo](https://wicklatch-rouge.vercel.app/#demo) · [Direct MP4](https://wicklatch-rouge.vercel.app/demo/wicklatch.mp4) · [Try the recorded Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ)
 
-[Redesign preview](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/) · [Watch demo in preview](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#demo) · [Evidence gallery](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#verification) · [Interactive guide](https://wicklatch-ekjej2dba-julianahonour20-8470s-projects.vercel.app/#how-to-use)
-
-The redesign preview requires Vercel sign-in.
+[How to use](https://wicklatch-rouge.vercel.app/#how-to-use) · [Evidence gallery](https://wicklatch-rouge.vercel.app/#verification) · [Technical verification](docs/expansion.md) · [Brand assets](public/brand)
 
 ![Redesigned WickLatch showing the recorded Jupiter SOL position and stop coverage](docs/screenshots/premium/home-desktop.png)
 
