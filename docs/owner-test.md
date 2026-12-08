@@ -1,4 +1,4 @@
-# Owner acceptance checklist
+# Product acceptance checklist
 
 This record describes the original acceptance checkpoint. [Current tester guide](tester-guide.md) · [Expansion and production verification](expansion.md#production-acceptance)
 

@@ -1,54 +1,101 @@
 # WickLatch
 
-**See how much of your perp position your stop-loss orders are configured to close.**
+**See how much of your perp position your stops are set to close.**
 
-[Open WickLatch](https://wicklatch-rouge.vercel.app/) · [Open the verified case and evidence](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Owner acceptance report](docs/owner-acceptance.md) · [Manual test checklist](docs/owner-test.md) · [Three-minute tester guide](docs/tester-guide.md)
+WickLatch is a read-only perpetual futures stop-coverage intelligence terminal built on Solana and powered by Helius, with Jupiter and Phoenix integrations. It shows configured stop coverage, remaining exposure and verifiable blockchain evidence. The terminal uses React, TypeScript, Vite and Vercel server functions.
 
-![WickLatch production terminal showing the recorded SOL long and 93.31% configured coverage](docs/screenshots/expansion/desktop.png)
+Built for the [Solana Perps and Prediction Markets Hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets).
 
-## A real position change
+[Live application](https://wicklatch-rouge.vercel.app/) · [Try the recorded Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) · [Technical evidence](docs/expansion.md) · [How to use](docs/tester-guide.md)
 
-At finalized slot **477968685**, a Jupiter SOL long held **$318.810810** of notional. Its **$297.49** fixed stop at or below **$52.30** was configured to close **93.31%**, leaving **$21.320810**. Jupiter's separate $312.47 take-profit is excluded.
+![Redesigned WickLatch showing the recorded Jupiter SOL position and stop coverage](docs/screenshots/premium/home-desktop.png)
 
-Earlier, a reduction left **$38.684510** of position notional with the same fixed stop outstanding. The next transaction increased notional to **$318.810810** without including the stop account. The stop's finalized history and the recorded request bytes corroborate the unchanged amount. The oversized intermediate state has unknown effective coverage. The evidence establishes the configuration, not trader intent or a fill outcome.
+## The problem
 
-[Position](https://explorer.solana.com/address/CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV) · [Stop](https://explorer.solana.com/address/EpdZq3wwadM6h9Z6hNTQkRmREv9m8sjaU5XuhNozNkTo) · [Stop creation](https://explorer.solana.com/tx/3mFHDr9zbYmDJrh1ZVyWJKw4vqfSXyQfR3jE6nPVk7trqXAJz5LbBR4rFNztitarnacc9BhE8Y9QnCsCpZGjVzAL) · [Position reduction](https://explorer.solana.com/tx/FprtdJssXj4uQALDSsWcgngrzA25LkjcDLB1L5XwbNRY7T7X8cvFF7yaotfZVyd7bhC7WsSiZubDzY4zpuo1gNf) · [Position increase](https://explorer.solana.com/tx/uo5TPVmipn9QgTyyTGcS7XtkZC8YWrEwpcpNUxSUXp9hVL8R1JnvwYmaSLJkP1eaXvFAjSoCPdKMcUz22CCdYyB)
+A fixed stop can remain unchanged when a position changes size. In a recorded Jupiter SOL long, notional went from **$38.684510** after a reduction to **$318.810810** after an increase. The same **$297.49** fixed stop remained configured. The oversized intermediate position has unknown effective coverage. The later position has **93.31% configured coverage**, leaving **$21.320810**. The record establishes observed configuration. A partial stop may be intentional.
 
-## Try it
+## The solution
 
-- Open the recording to see the position, exit orders, resize timeline and evidence. The selector has a second partial example and an entire-position stop.
-- Open **What if?** and choose **$500 position, $250 stop** for **50%** coverage and **$250** remaining. The $500 example with its original $297.49 stop shows **59.5%**.
-- Inspect a public Solana address for supported SOL, BTC and ETH positions, long or short. Save addresses locally, refresh, inspect evidence, or open Jupiter to manage the position. Lookup needs no wallet connection.
-- Switch to Phoenix for the recorded BTC and SOL case, public wallet inspection, Phoenix execution candles, mark and funding data, and recent Solana-linked fills. [Phoenix evidence and capability limits](docs/expansion.md#phoenix)
-- Live lookups show the checked time, slot and source status. The recorded case remains available even if providers are unavailable.
+WickLatch reconciles public venue state with finalized Solana accounts and computes the share of the position its existing stop orders are configured to close. The coverage ruler, resize timeline and verification links put the result and its source together. Traders can recheck after a resize without connecting a wallet.
 
-[Phone](docs/screenshots/expansion/mobile.png) · [Tablet](docs/screenshots/expansion/tablet.png) · [What-if](docs/screenshots/expansion/mobile-scenario.png) · [Phoenix chart and fills](docs/screenshots/expansion/desktop-market.png) · [Before and after](docs/expansion.md#production-acceptance)
+## Try WickLatch in 3 minutes
 
-## How it works
+1. [Open the Jupiter case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ) and read **93.31%** on the ruler.
+2. Open **What if?** and choose **$500 position, $250 stop**. The hypothetical result is **50%**, with **$250 remaining**.
+3. Open **Evidence** and verify an account or transaction. Then paste a public Solana address for a current read, or [open the recorded Phoenix case](https://wicklatch-rouge.vercel.app/#case=2HVSbKcsfPjtPi79RJRmwannSVqC1ds8ZtLj4pjchNot).
 
-The React and TypeScript terminal sends the public address to a Vercel read function. The function uses a one-slot finalized Jupiter JLP program scan scoped to the wallet, checks the program owner, discriminator and account layout, reconciles the positions and orders with Jupiter's v2 API, and compares keyed account bytes with PublicNode when available. Production live inspection uses Helius as the primary finalized RPC for Jupiter and Phoenix. Solana public RPC remains the automatic fallback, and PublicNode remains the independent keyed-read provider when OrbitFlare is unset. Helius and PublicNode returned byte-identical BTC, ETH and SOL custody accounts and matching finalized data for a recorded Phoenix stop-placement transaction. [RPC evidence and replay](docs/expansion.md#helius-verification)
+## Key features
 
-The evaluator uses exact integer millionths of USD on the program's position notional basis. A long stop triggers at or below its configured level and a short stop at or above. An entire-position stop uses remaining position size at execution. A fixed stop uses the decoded `sizeUsdDelta`. For one reconciled eligible stop that fits, configured scope divided by current notional is the coverage percentage. The remaining notional is the difference. With unresolved orders, missing reconciliation, or an oversized fixed stop, coverage is unknown. Several stops can interact. Their individual amounts remain visible and the engine leaves combined coverage unknown.
+- Coverage ruler, stop details, recorded resize timeline and checkable finalized sources.
+- Wallet inspection across supported SOL, BTC and ETH positions on Jupiter and Phoenix.
+- Exact Jupiter what-if calculations and a browser-local watchlist.
+- Current market ticker and genuine Phoenix execution candles and fills, labeled separately from historical evidence.
 
-Order execution is conditional. Partial exits can be intentional. The checked Jupiter mark provides price context, separate from the request trigger and its execution. A live timeline only captures observations in the browser session, and an evidence link for a live wallet runs a new read. The watchlist is browser-local and refreshes only while the tab is visible. Jupiter beta markets are outside the JLP adapter. The separate Phoenix adapter derives position and order PDAs, verifies the live venue state against finalized accounts, and evaluates unattached 100% position-scoped stops. Linked, fixed and unresolved Phoenix requests leave coverage unknown.
+## Real mainnet evidence
 
-[Replay and protocol evidence](docs/phase-0.md#reproduce) · [Raw accounts and events](evidence/jupiter-mainnet.json) · [BTC, ETH and SOL-short fixtures](evidence/jupiter-markets.json) · [Integration limits](docs/phase-3.md) · [Release verification](docs/phase-5.md)
+| Record | Result | Inspect |
+| --- | --- | --- |
+| Jupiter SOL long, finalized snapshot **477968685** | $297.49 fixed stop, trigger at or below $52.30, 93.31% configured coverage | [Position](https://explorer.solana.com/address/CQRJWEX5FHoyv6WLX7KnWduD9NSWjTsVjXN8ywaT25zV) · [Stop](https://explorer.solana.com/address/EpdZq3wwadM6h9Z6hNTQkRmREv9m8sjaU5XuhNozNkTo) · [Increase transaction](https://explorer.solana.com/tx/uo5TPVmipn9QgTyyTGcS7XtkZC8YWrEwpcpNUxSUXp9hVL8R1JnvwYmaSLJkP1eaXvFAjSoCPdKMcUz22CCdYyB) |
+| Phoenix BTC and SOL longs, finalized snapshot **478190522** | Isolated, unattached entire-position stops reconciled with venue and program state | [SOL placement transaction](https://explorer.solana.com/tx/5SSdqWRKrReVQvWD9UFKpJtC6BtWiwYW1tTNCjpfC3srmjZzgsjKhQmQS8BjhB3HbYepWbPNrEmt7xknv21LxbWn) · [Account evidence](docs/expansion.md#phoenix) |
 
-## Run and verify
+[Independent verification instructions](docs/phase-0.md#reproduce) · [Helius and PublicNode comparison](evidence/helius-mainnet.json)
+
+## Why Solana and Helius
+
+Solana’s public program state anchors position sizes, triggers and order configuration to accounts and finalized transactions. Helius provides finalized reads for live Jupiter and Phoenix wallet inspections. PublicNode offers keyed account comparison when available. Solana public RPC provides the primary fallback. [Solana RPC](https://solana.com/docs/rpc) · [Helius](https://www.helius.dev/docs/getting-data) · [Jupiter Perps](https://perps-api.jup.ag/v2/docs) · [Phoenix](https://docs.phoenix.trade/)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  J[Jupiter or Phoenix venue state] --> D[Decode and reconcile]
+  H[Helius finalized reads] --> D
+  F[Solana public RPC fallback] -.-> D
+  P[PublicNode comparison when available] -.-> D
+  D --> E[Exact coverage evaluator]
+  E --> T[Terminal and evidence]
+```
+
+## What's working today
+
+| Capability | Scope and evidence |
+| --- | --- |
+| Jupiter | Finalized wallet-scoped JLP program scan, fixed and entire-position orders, live venue comparison. [Replay](docs/phase-0.md) |
+| Phoenix | Default portfolio, keyed position and order checks, verified unattached 100% stops. [Replay](docs/expansion.md#phoenix) |
+| Scenarios | Exact integer USD units, explicit unknown states and reproducible cases. [Tests](test/coverage.test.ts) |
+| Watchlist and market context | Browser-local watchlist while visible, venue data with freshness, Phoenix execution candles and fills. [Market sources](docs/expansion.md#market-feeds) |
+
+## Verification
+
+```sh
+npm test
+npm run typecheck
+npm run verify:evidence
+npm run build
+npm run verify:helius
+```
+
+The suite contains 14 automated unit and API checks. The Helius command requires a configured server key. The [release readiness checklist](docs/checklist.md) and [verification evidence](docs/expansion.md) document the latest results.
+
+## User testing
+
+The [browser testing guide](docs/tester-guide.md) works without a wallet, deposit or signature. Independent trader feedback is pending. [Testing methodology and findings](docs/USER_TESTING.md) · [Give feedback](https://github.com/julianahonour/wicklatch/issues/new)
+
+## Run locally
 
 Use Node.js 22.18 or later.
 
 ```sh
 npm ci
 npm run dev
-npm test
-npm run typecheck
-npm run verify:evidence
-npm run build
 ```
 
-Optional server secrets are listed in [.env.example](.env.example). Use `.env.local` for local development and Vercel project environment variables for production. The public RPC fallback requires no credentials. [Helius setup and verification](docs/expansion.md#provision-helius) For Chromium checks, run `node scripts/capture-qa.mjs http://127.0.0.1:5173` with Playwright and Chromium installed. The script also accepts `WICKLATCH_PLAYWRIGHT_MODULE`, `WICKLATCH_CHROME_PATH` and `WICKLATCH_AXE_PATH` for existing local tools.
+Optional server-only provider configuration is documented in [.env.example](.env.example) and the [Helius setup guide](docs/expansion.md#provision-helius). Recorded cases and the public RPC fallback work without a key.
 
-## Built during the hackathon
+## Current limitations
 
-The team built the Jupiter account adapter, exact coverage engine, public resize evidence, read-only terminal, scenario tool, watchlist, evidence sharing, original brand and deployment during the event. The expanded release passed 14 unit and API checks, TypeScript and production build, an evidence replay, and signed-out Chromium checks on desktop, tablet and mobile. No recruited participant feedback has been recorded.
+A configured stop can fail to execute. Coverage describes configured notional, and a partial stop may be intentional. Overlapping, oversized, stale and unresolved configurations stay unknown. Jupiter beta markets and unverified Phoenix order variants are outside the supported coverage scope. Independent account comparison can be unavailable. The watchlist is browser-local, and live history can miss events between observations. Historical price paths and liquidation estimates are unavailable.
+
+## What was built during the hackathon
+
+The public repository records the Jupiter and Phoenix adapters, integer coverage evaluator, recorded mainnet cases, wallet inspection, scenarios, watchlist, Helius and PublicNode verification, and the redesigned terminal with its evidence gallery. [Release verification](docs/phase-5.md) · [Submission draft](docs/submission-draft.md)

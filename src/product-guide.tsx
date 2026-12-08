@@ -20,28 +20,37 @@ export function recordedCaseName(snapshot: WalletSnapshot, primary: string) {
   return snapshot.inspections.some(row => row.orders.some(order => order.entirePosition)) ? 'Entire-position stop' : 'Fixed partial stop';
 }
 
-export function ProductGuide({ snapshots, primary, selectCase, openPhoenix }: {
-  snapshots: WalletSnapshot[]; primary: string; selectCase: (snapshot: WalletSnapshot) => void; openPhoenix: () => void;
+export function ProductGuide({ snapshots, primary, selectCase, openPhoenix, onAction }: {
+  snapshots: WalletSnapshot[]; primary: string; selectCase: (snapshot: WalletSnapshot) => void; openPhoenix: () => void; onAction: (action: string) => void;
 }) {
   return <>
-    <section className="product-guide" id="testing" aria-labelledby="testing-title">
+    <section className="product-guide" id="how-to-use" aria-labelledby="testing-title">
       <div>
-        <h2 id="testing-title">Check coverage in three steps</h2>
-        <ol>
-          <li>Open a recorded case or inspect a public wallet on its venue.</li>
-          <li>Read the coverage ruler and compare the active stops with the position. Try <strong>What if?</strong> on Jupiter.</li>
-          <li>Open <strong>Evidence</strong> to see the finalized slot, account links and calculation.</li>
+        <h2 id="testing-title">How to use WickLatch</h2>
+        <ol className="guide-steps">
+          {[
+            ['case', 'Open the recorded Jupiter case', 'Start with a real position without connecting a wallet.'],
+            ['position-overview', 'Inspect the position and stop', 'Open the stop row for the trigger and configured notional.'],
+            ['position-overview', 'Read the coverage ruler', 'Compare what is set to close with the amount remaining.'],
+            ['coverage-timeline', 'Replay the resize', 'Find both position changes and their transaction links.'],
+            ['scenario', 'Try a hypothetical resize', 'Use the $500 position and $250 stop to see 50% coverage.'],
+            ['proof', 'Verify the inputs', 'Compare the finalized slot, provider status and original accounts.'],
+            ['wallet', 'Look up a public wallet', 'Choose a venue and enter only a public Solana address.'],
+            ['watchlist', 'Open your local watchlist', 'Use Save wallet in the terminal to track a public address while the tab is visible.'],
+            ['phoenix', 'Inspect Phoenix', 'Compare the isolated BTC and SOL full-position stops.'],
+            ['venue-continuation', 'Continue to the venue', 'Follow the management link beside the inspected position.'],
+          ].map(([action, title, detail]) => <li key={title}><button type="button" onClick={() => onAction(action)}>{title}</button><p>{detail}</p></li>)}
         </ol>
-        <p className="fine"><a href={guide}>Browser testing guide</a> · No wallet connection, deposit or signature required.</p>
+        <p className="fine"><a href={guide}>Browser testing guide</a>. WickLatch is read-only. Never enter a seed phrase, private key, or wallet credentials.</p>
       </div>
       <div>
         <h2>Verified case library</h2>
         <ul className="guide-links">
           {snapshots.map(snapshot => <li key={snapshot.wallet}><a href={'#case=' + snapshot.wallet} onClick={event => {
             if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-            event.preventDefault(); selectCase(snapshot); document.getElementById('page-title')?.focus();
+            event.preventDefault(); selectCase(snapshot);
           }}>{recordedCaseName(snapshot, primary)} <span>{snapshot.exchange ?? 'Jupiter'} · Recorded</span></a></li>)}
-          <li><button type="button" onClick={() => { openPhoenix(); document.getElementById('page-title')?.focus(); }}>Phoenix sample wallet <span>Phoenix · Live lookup</span></button></li>
+          <li><button type="button" onClick={() => { openPhoenix(); }}>Phoenix sample wallet <span>Phoenix · Live lookup</span></button></li>
         </ul>
       </div>
     </section>
@@ -63,15 +72,15 @@ export function ProductGuide({ snapshots, primary, selectCase, openPhoenix }: {
     <section className="product-guide guide-feedback" aria-labelledby="feedback-title">
       <div>
         <h2 id="feedback-title">Trader feedback</h2>
-        <p>The owner’s hands-on test led to separate position and stop fields and the one-click 50% scenario. Recruited trader feedback is still pending.</p>
+        <p>Independent trader feedback is pending. Feedback on the coverage ruler, scenario inputs and evidence is welcome.</p>
       </div>
-      <div><a href={feedback}>Share feedback on GitHub</a><p className="fine muted">Public and optional. You can also reply privately to the owner who invited you.</p></div>
+      <div><a href={feedback}>Share feedback on GitHub</a><p className="fine muted">Public and optional. You can also reply privately to your testing contact.</p></div>
     </section>
   </>;
 }
 
 export function ProductFooter() {
   return <footer className="app-footer"><div className="wrap"><span>WickLatch · Read-only Solana inspection</span>
-      <nav aria-label="Footer"><a href="#testing">Testing guide</a><a href={repository}>GitHub</a><a href={repository + '/blob/main/README.md'}>Documentation</a></nav>
+      <nav aria-label="Footer"><a href="#how-to-use">Testing guide</a><a href={repository}>GitHub</a><a href={repository + '/blob/main/README.md'}>Documentation</a></nav>
     </div></footer>;
 }

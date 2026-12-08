@@ -1,10 +1,9 @@
-# WickLatch owner acceptance report
+# WickLatch release verification report
 
 This record describes the original acceptance checkpoint. [Current tester guide](tester-guide.md) · [Expansion and production verification](expansion.md#production-acceptance)
 
 **Production** [wicklatch-rouge.vercel.app](https://wicklatch-rouge.vercel.app/) · **Public repository** [julianahonour/wicklatch](https://github.com/julianahonour/wicklatch) · **Latest published work** [main commit history](https://github.com/julianahonour/wicklatch/commits/main/) · **Deployed implementation** [7b7539dcb2dadc7b51dfebfadcf003b8712f005a](https://github.com/julianahonour/wicklatch/commit/7b7539dcb2dadc7b51dfebfadcf003b8712f005a) · **Owner walkthrough** [Manual acceptance checklist](owner-test.md)
 
-Demo production is paused pending owner approval. Early capture work and a local speech-engine check preceded the pause. Complete narration and the video render are pending. Official submission is also on hold for the owner's decision and the organizer's clarification about RuleLock and one submission per team.
 
 ## 1. Product delivery
 
@@ -54,9 +53,9 @@ The finalized on-chain events give the observed position sizes. Neither resize t
 
 **Jupiter comparison.** Jupiter's signed-out trading terminal showed Positions, Open Orders and History tabs with a prompt to connect for trades. We could verify that Jupiter's public v2 API exposes individual TP/SL sizes and percentages, and the official CLI displays the type, trigger and account. We could not inspect the current connected position view. The proven distinction is WickLatch's address-only assembly of configured and remaining notional, the linked before/after timeline, and a what-if on the same page. A claim that Jupiter hides individual stop sizing is unsupported. [Jupiter terminal](https://jup.ag/perps/long/SOL-SOL) · [Jupiter v2 API](https://perps-api.jup.ag/v2/docs) · [CLI source](https://github.com/jup-ag/cli/blob/main/src/commands/PerpsCommand.ts)
 
-## 3. Owner manual testing
+## 3. Manual product testing
 
-The [owner checklist](owner-test.md) covers each core control with the expected result, including fixed and entire-position variants, position switching, both scenario inputs, source links and sharing, live lookup, watchlist, freshness, invalid and empty states, Jupiter handoff, and phone or tablet use. The stable entry point is [Open verified case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ). The multi-position live check was verified on production at **478132471**. It is a public address whose positions can change.
+The [product acceptance checklist](owner-test.md) covers each core control with the expected result, including fixed and entire-position variants, position switching, both scenario inputs, source links and sharing, live lookup, watchlist, freshness, invalid and empty states, Jupiter handoff, and phone or tablet use. The stable entry point is [Open verified case](https://wicklatch-rouge.vercel.app/#case=3L2pUPH53eYS7ibC2gavuiFJx6Qw44kehivHQE4HpMyQ). The multi-position live check was verified on production at **478132471**. It is a public address whose positions can change.
 
 ## 4. Design and product quality
 
@@ -80,7 +79,7 @@ The build applied the shared creative direction and the Premium UI Design, Hallm
 | Official main-track consideration | Assessment |
 | --- | --- |
 | Real user and problem | The audience is a Jupiter trader managing fixed exits around a resize. The program evidence proves that the position changes while the fixed request can persist. User demand beyond that observation has not been validated. |
-| Working end-to-end demo | A judge can use the production product, including a deterministic recorded case and real live lookup, without funding an account. Video production awaits owner approval. |
+| Working end-to-end demo | A judge can use the production product, including a deterministic recorded case and real live lookup, without funding an account. |
 | Why Solana | Position and request accounts, program IDL, finalized slots and actual transactions supply state and provenance. Solana records make the position-to-stop linkage and independent reproduction possible. |
 | Quality and technical depth | Exact micro-USD math, owner and schema verification, wallet-scoped finalized reads, venue reconciliation, independent byte checks where available, and conservative ambiguity handling make the proof replayable. |
 | Standalone and repeat use | Resizing and staged exits provide recurring inspection moments. The browser-local watchlist supports that loop. No repeat usage or traction has been measured. |
@@ -88,8 +87,4 @@ The build applied the shared creative direction and the Premium UI Design, Hallm
 
 **Sponsor eligibility.** The published PREDICT Spark bounty requires the pm-AMM as a core integration. WickLatch does not use it. The Helius and OrbitFlare offers are infrastructure access; neither service was provisioned for this release. Documented Phoenix investigation and the direct Jupiter handoff do not establish sponsor usage. The demonstrated fit is the Solana main track. [Official judging, sponsors and submission rules](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
 
-Submissions close **Tuesday, December 8 at 4 p.m. ET**. The event allows one submission per team. With RuleLock already submitted, a WickLatch entry needs organizer clarification. The owner retains submission control. [Official event](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
-
-## 6. Demo approval gate
-
-The product is ready for owner testing. After explicit product approval, provide an audition of a single natural, confident male voice for separate approval before producing full narration. The first five seconds of the eventual video must show the trader problem and the product's answer. Use verified production interactions and transaction evidence, then distinguish the historical case, current lookup and hypothetical example on screen. Demo production and official submission remain paused.
+Submissions close **Tuesday, December 8 at 4 p.m. ET**. The event allows one submission per team. With RuleLock already submitted, a WickLatch entry needs organizer clarification. [Official event](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)

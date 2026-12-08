@@ -9,7 +9,10 @@ import type { Exchange, WalletSnapshot } from './snapshot.ts';
 import { MarketPanels, MarketTicker, useMarket } from './market-view.tsx';
 import type { MarketRange } from './market.ts';
 import { ProductFooter, ProductGuide, recordedCaseName } from './product-guide.tsx';
+import { Architecture, Hero, Replay } from './showcase.tsx';
+import { DemoPlayer, VerificationGallery } from './verification-gallery.tsx';
 import './styles.css';
+import './premium.css';
 
 declare const __RECORDED__: Recorded;
 declare const __PHOENIX_RECORDED__: WalletSnapshot;
@@ -282,24 +285,47 @@ function App() {
     void lookup(wallet);
   }
 
+  function openCase(example: WalletSnapshot) {
+    selectCase(example);
+    document.getElementById('terminal')?.scrollIntoView();
+  }
+
+  function guideAction(action: string) {
+    if (action === 'case' || action === 'scenario' || action === 'proof' || action === 'phoenix') {
+      openCase(action === 'phoenix' ? phoenixRecorded : mainCase);
+      if (action === 'scenario') setScenario(true);
+      if (action === 'proof') setEvidence(true);
+    } else if (action === 'wallet') document.getElementById('wallet')?.focus();
+    else if (action === 'watchlist') {
+      setWatchOpen(true);
+      requestAnimationFrame(() => document.getElementById('watch-title')?.focus());
+    } else document.getElementById(action)?.scrollIntoView();
+  }
+
   const saved = watchlist.includes(snapshot.wallet);
   return (
     <>
-      <a className="skip-link" href="#main">Skip to inspection</a>
+      <a className="skip-link" href="#terminal">Skip to inspection</a>
       <header className="app-header">
         <div className="wrap header-inner">
           <a className="wordmark" href="/" aria-label="WickLatch home">
             <img src="/brand/wordmark-dark.svg" width="154" height="39" alt="WickLatch" />
           </a>
-          <button type="button" className="header-watch" aria-expanded={watchOpen} onClick={() => setWatchOpen(!watchOpen)}>
+          <nav aria-label="Primary"><a href="#terminal">Terminal</a><a href="#verification">Evidence</a><a href="#how-to-use">How to use</a></nav>
+          <button type="button" className="header-watch" aria-expanded={watchOpen} onClick={() => {
+            if (watchOpen) setWatchOpen(false);
+            else guideAction('watchlist');
+          }}>
             Watchlist {watchlist.length > 0 && <span>({watchlist.length})</span>}
           </button>
         </div>
       </header>
       <main className="wrap" id="main">
         <MarketTicker venue={venue} quotes={quotes} failed={marketQuotes.failed || marketQuotes.data !== null && quotes.length === 0} now={now} />
-        <section className="intro" aria-labelledby="page-title">
-          <h1 id="page-title" tabIndex={-1}>See how much of your perp position your stops are set to close.</h1>
+        <Hero snapshot={mainCase} openRecorded={() => openCase(mainCase)} />
+        <section id="terminal" className="terminal-workspace" aria-labelledby="terminal-title">
+        <section className="intro">
+          <div><h2 id="terminal-title">Coverage terminal</h2><p className="fine muted">Inspect a public wallet or replay a verified case.</p></div>
           <form className="lookup-form" onSubmit={submit}>
             <div className="lookup-label">
               <label htmlFor="wallet">Public Solana address</label>
@@ -326,7 +352,7 @@ function App() {
         </section>
         {watchOpen && (
           <section className="watch-panel surface" aria-labelledby="watch-title">
-            <h2 id="watch-title">Watchlist</h2>
+            <h2 id="watch-title" tabIndex={-1}>Watchlist</h2>
             <p className="muted fine">Stored in this browser. One saved wallet is checked per minute while this tab is visible.</p>
             {watchlist.length === 0 && <p>Save a public wallet from its inspection.</p>}
             <ul>
@@ -386,7 +412,7 @@ function App() {
         {snapshot.unsupportedPositions > 0 && <p className="fine muted">{snapshot.unsupportedPositions} open position(s) use a market or account layout outside this inspection.</p>}
         {inspection && (
           <>
-            <div className="dashboard">
+            <div className="dashboard" id="position-overview">
               <section className="position surface" aria-labelledby="position-title">
                 <div className="section-head">
                   <div className="position-title">
@@ -406,7 +432,7 @@ function App() {
                 {outdated && <p className="fine stale-message">Refresh to check the current position and orders.</p>}
                 <div className="position-foot">
                   <span>{snapshot.mode === 'recorded' ? 'Recorded' : 'Last checked'} {utc(snapshot.checkedAt)}</span>
-                  <a href={snapshot.exchange === 'Phoenix' ? 'https://www.phoenix.trade/' : 'https://jup.ag/perps'} target="_blank" rel="noreferrer" className="external">Manage on {venueOf(snapshot)}</a>
+                  <a id="venue-continuation" href={snapshot.exchange === 'Phoenix' ? 'https://www.phoenix.trade/' : 'https://jup.ag/perps'} target="_blank" rel="noreferrer" className="external">Manage on {venueOf(snapshot)}</a>
                 </div>
               </section>
               <Orders inspection={inspection} marketContext={!outdated && snapshot.mode === 'live'} />
@@ -431,7 +457,12 @@ function App() {
         )}
         <InspectionMarket venue={venue} inspection={venueOf(snapshot) === venue ? inspection : undefined} now={now}
           overlaysFresh={!outdated && snapshot.mode === 'live'} recorded={snapshot.mode === 'recorded'} />
-        <ProductGuide snapshots={allCases} primary={recorded.primary} selectCase={example => { selectCase(example); setEvidence(true); }}
+        </section>
+        <Replay snapshot={mainCase} recorded={recorded} />
+        <VerificationGallery recorded={recorded} phoenix={phoenixRecorded} />
+        <Architecture />
+        <DemoPlayer />
+        <ProductGuide onAction={guideAction} snapshots={allCases} primary={recorded.primary} selectCase={example => { openCase(example); setEvidence(true); }}
           openPhoenix={() => { void lookup(phoenixExample, { venue: 'Phoenix' }); }} />
       </main>
       <ProductFooter />

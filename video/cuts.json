@@ -1,0 +1,55 @@
+[
+  {
+    "id": "intro",
+    "trimMs": 9435,
+    "seconds": 16
+  },
+  {
+    "id": "orders",
+    "trimMs": 9785,
+    "seconds": 13
+  },
+  {
+    "id": "resize",
+    "trimMs": 10080,
+    "seconds": 14
+  },
+  {
+    "id": "scenario",
+    "trimMs": 4576,
+    "seconds": 14
+  },
+  {
+    "id": "evidence",
+    "trimMs": 3913,
+    "seconds": 11
+  },
+  {
+    "id": "live",
+    "trimMs": 22407,
+    "seconds": 12,
+    "observation": {
+      "slot": 478837252,
+      "commitment": "finalized",
+      "source": {
+        "chain": "Helius",
+        "venue": "matched",
+        "independent": "matched",
+        "independentSlot": 478837257,
+        "independentProvider": "PublicNode",
+        "complete": true
+      },
+      "checkedAt": "2026-12-08T03:18:45.096Z"
+    }
+  },
+  {
+    "id": "phoenix",
+    "trimMs": 4262,
+    "seconds": 12
+  },
+  {
+    "id": "closing",
+    "trimMs": 4670,
+    "seconds": 12
+  }
+]

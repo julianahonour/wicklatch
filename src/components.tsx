@@ -4,9 +4,13 @@ import { decimalUsd, evaluateCoverage, parseUsd } from './coverage.ts';
 import type { Coverage, Position } from './coverage.ts';
 import { coveragePercent, explorer, money, percent, shortKey, utc } from './format.ts';
 import type { Inspection, WalletSnapshot } from './snapshot.ts';
+import { AnimatedNumber } from './showcase.tsx';
 import type { loadRecorded } from './server/recorded.ts';
 
 export type Recorded = ReturnType<typeof loadRecorded>;
+
+const usd = (value: number) => money(String(Math.round(value)));
+const animatedPercent = (value: number) => percent(Math.round(value));
 
 export function CoverageView({ position, coverage, hypothetical = false }: { position: Position; coverage: Coverage; hypothetical?: boolean }) {
   const detail = {
@@ -20,7 +24,8 @@ export function CoverageView({ position, coverage, hypothetical = false }: { pos
   return (
     <div className="coverage-view">
       <div className="coverage-head">
-        <div><span className="label">{hypothetical ? 'Hypothetical coverage' : 'Configured coverage'}</span><strong>{coveragePercent(coverage)}</strong></div>
+        <div><span className="label">{hypothetical ? 'Hypothetical coverage' : 'Configured coverage'}</span><strong>{hypothetical && coverage.basisPoints !== null && coveragePercent(coverage) === percent(coverage.basisPoints)
+          ? <AnimatedNumber value={coverage.basisPoints} format={animatedPercent} /> : coveragePercent(coverage)}</strong></div>
         <div><span className="label">{position.phoenix ? 'Entry notional' : 'Position notional'}</span><strong>{money(position.sizeUsd)}</strong></div>
       </div>
       <div className={`coverage-track ${coverage.basisPoints === null ? 'is-unknown' : ''}`}
@@ -32,7 +37,8 @@ export function CoverageView({ position, coverage, hypothetical = false }: { pos
       <div className="coverage-scale" aria-hidden="true">{[0, 25, 50, 75, 100].map(tick => <span key={tick}>{tick}%</span>)}</div>
       <dl className="coverage-legend">
         <div><dt><i className="covered-dot" /> Set to close</dt><dd>{money(coverage.coveredUsd)}</dd></div>
-        <div><dt><i className="remaining-dot" /> Remaining notional</dt><dd>{money(coverage.remainingUsd)}</dd></div>
+        <div><dt><i className="remaining-dot" /> Remaining notional</dt><dd>{hypothetical && coverage.remainingUsd !== null && Number.isSafeInteger(Number(coverage.remainingUsd))
+          ? <AnimatedNumber value={Number(coverage.remainingUsd)} format={usd} /> : money(coverage.remainingUsd)}</dd></div>
       </dl>
       {coverage.reason && <p className="notice">{detail[coverage.reason]}
         {coverage.excessUsd && <> Fixed requests exceed notional by {money(coverage.excessUsd)}.</>}
@@ -192,7 +198,7 @@ export function Timeline({ recorded, inspection, snapshot, observations }: {
   const after = resize ? recorded.timeline[3]?.events[0]?.fields : undefined;
   const fixed = inspection.orders.find(order => order.role === 'stop-loss' && !order.entirePosition);
   return (
-    <section className="timeline surface" aria-labelledby="timeline-title">
+    <section id="coverage-timeline" className="timeline surface" aria-labelledby="timeline-title">
       <h2 id="timeline-title">Coverage timeline</h2>
       {before && after && fixed && 'positionSizeUsd' in before && 'positionSizeUsd' in after && (
         <div className="resize-comparison">

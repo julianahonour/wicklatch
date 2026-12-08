@@ -4,7 +4,7 @@
 
 ## Event and submission ownership
 
-The official [Solana event page](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) lists December 8 and its embedded event payload sets `submission_deadline` to `2026-12-08T21:00:00.000Z` (4 p.m. Eastern). Register and provide at least one GitHub, live demo, or video link. Edits are open until closing. Individuals and teams may participate, with one submission per team. If building on existing software, identify the work done during the event. The event page gives no specific video length. RuleLock was already submitted per the owner. WickLatch submission requires organizer clarification and remains with the owner.
+The official [Solana event page](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) lists December 8 and its embedded event payload sets `submission_deadline` to `2026-12-08T21:00:00.000Z` (4 p.m. Eastern). Register and provide at least one GitHub, live demo, or video link. Edits are open until closing. Individuals and teams may participate, with one submission per team. If building on existing software, identify the work done during the event. The event page gives no specific video length. RuleLock was already submitted. A WickLatch entry requires organizer clarification.
 
 ## What the deployed program establishes
 

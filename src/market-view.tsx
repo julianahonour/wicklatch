@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Asset } from './coverage.ts';
+import { AnimatedNumber } from './showcase.tsx';
 import { explorer, utc } from './format.ts';
 import { decodeFills, marketAssets, marketRanges } from './market.ts';
 import type { Fill, MarketData, MarketRange, Quote } from './market.ts';
@@ -48,6 +49,7 @@ export function useMarket(venue: Exchange, asset: Asset, range: MarketRange, quo
 }
 
 export function MarketTicker({ venue, quotes, failed, now }: { venue: Exchange; quotes: Quote[]; failed: boolean; now: number }) {
+  const [paused, setPaused] = useState(false);
   const old = quotes.some(quote => now - quote.at > 120_000);
   const updated = quotes.reduce((at, quote) => Math.max(at, quote.at), 0);
   return <section className="market-ticker" aria-label="Live market prices">
@@ -55,16 +57,21 @@ export function MarketTicker({ venue, quotes, failed, now }: { venue: Exchange; 
       <strong>{venue} · {venue === 'Phoenix' ? 'mark prices' : 'market prices'}</strong>
       <span>{quotes.length === 0 ? failed ? 'Unavailable' : 'Checking…' : failed || old ? 'Stale prices' : quotes.length < 3 ? 'Partial feed' : 'Live market'}
         {updated > 0 && ' · ' + utcClock(updated)}</span>
+      {quotes.length > 0 && !failed && !old && <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Resume ticker' : 'Pause ticker'}</button>}
     </div>
-    <div className="ticker-values">{marketAssets.map(asset => {
-      const quote = quotes.find(row => row.asset === asset);
-      return <div key={asset} className="ticker-quote"><strong>{asset}</strong>
-        {quote ? <><span className="numeric market-change" key={quote.price}>{price(quote.price)}</span>
-          {quote.change !== null && <span className={quote.change >= 0 ? 'market-up' : 'market-down'} title="24-hour price change">{percent(quote.change)} <small>24h</small></span>}
-          {quote.funding !== null && <span className="ticker-funding" title="Eight-hour funding rate">{percent(quote.funding)} funding / 8h</span>}</>
-          : <span className="muted">Unavailable</span>}
-      </div>;
-    })}</div>
+    <div className="ticker-clip" tabIndex={0} aria-label="Scrollable market quotes">
+      <div className="ticker-track" data-paused={paused || failed || old || quotes.length === 0}>
+        {[0, 1].map(group => <div className="ticker-values" key={group} aria-hidden={group === 1 || undefined}>{[0, 1, 2].map(copy => marketAssets.map(asset => {
+          const quote = quotes.find(row => row.asset === asset);
+          return <div key={asset + copy} className="ticker-quote" data-copy={copy} aria-hidden={copy > 0 || undefined}><strong>{asset}</strong>
+            {quote ? <><span className="numeric"><AnimatedNumber value={quote.price} format={price} /></span>
+              {quote.change !== null && <span className={quote.change >= 0 ? 'market-up' : 'market-down'} title="24-hour price change">{percent(quote.change)} <small>24h</small></span>}
+              {quote.funding !== null && <span className="ticker-funding" title="Eight-hour funding rate">{percent(quote.funding)} funding / 8h</span>}</>
+              : <span className="muted">Unavailable</span>}
+          </div>;
+        }))}</div>)}
+      </div>
+    </div>
   </section>;
 }
 

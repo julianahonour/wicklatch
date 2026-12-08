@@ -12,6 +12,6 @@ On a phone, use the same controls by touch. The inputs and results stack, fills 
 
 ## Share feedback
 
-Use **Share feedback on GitHub** near the bottom of WickLatch, open a [public issue](https://github.com/julianahonour/wicklatch/issues/new), or reply privately to the owner who invited you. Do you trade perpetuals? Which venue do you use? How do you currently check stop-order coverage? Have you ever resized a position and subsequently checked your stop orders? Does WickLatch make this check easier? Would you use it again? What is confusing or missing?
+Use **Share feedback on GitHub** near the bottom of WickLatch, open a [public issue](https://github.com/julianahonour/wicklatch/issues/new), or reply privately to your testing contact. Do you trade perpetuals? Which venue do you use? How do you currently check stop-order coverage? Have you ever resized a position and subsequently checked your stop orders? Does WickLatch make this check easier? Would you use it again? What is confusing or missing?
 
-Use the recorded case when reporting a reproducible issue. Share personal addresses only if you choose. The owner will request permission before quoting feedback. Recruited trader feedback has yet to be recorded.
+Use the recorded case when reporting a reproducible issue. Share personal addresses only if you choose. Quoting feedback requires permission. Recruited trader feedback has yet to be recorded.

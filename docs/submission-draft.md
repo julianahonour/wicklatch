@@ -1,6 +1,6 @@
 # WickLatch submission draft
 
-For owner review. Submission and demo production are on hold. The owner’s existing RuleLock entry requires organizer clarification under the one-submission-per-team rule. [Official rules](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
+Submission draft. RuleLock has already been entered, so eligibility for a WickLatch entry requires organizer clarification under the one-submission-per-team rule. [Official rules](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
 
 ## Short description
 
